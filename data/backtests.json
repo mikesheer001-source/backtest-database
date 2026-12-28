@@ -1,1 +1,241 @@
-{"backtests":[{"benchmark":"SPY","code":"strategies/vxx_rsi_parameter_pilot.py","end":"2025-12-31","engine":"QuantConnect LEAN (cloud)","fills":{"entries":null,"exits":null,"orders":null},"id":"qc-vxx-rsi2-pilot-2026-12-28","initial_cash":100000,"metrics":{"cagr_pct":null,"fees":null,"final_equity":null,"max_drawdown_pct":null,"sharpe":null,"sortino":null,"total_return_pct":null},"name":"VXX RSI(2) parameter pilot","notes":"First pilot of the parameter sweep: entry RSI and take-profit are swept one factor at a time, then the best neighbourhood is run across VIXY, UVXY, UVIX, VIXM, VXZ, SVXY, SVIX, SVOL with SPY as control. Signal from completed daily bar.","parameters":{"entry_rsi_below":10,"exit_rsi_above":70,"max_hold_days":10,"position_pct":95,"rsi_period":2,"stop_loss_pct":10,"take_profit_pct":10},"project_url":null,"resolution":"daily","run_id":null,"start":"2019-01-01","status":"running","strategy":"RSI mean reversion, long only","symbol":"VXX"},{"benchmark":"SPY","code":null,"end":"2024-03-29","engine":"QuantConnect LEAN","fills":{"entries":null,"exits":null,"orders":11},"id":"qc-spy-combined-15-2024q1","initial_cash":100000,"metrics":{"cagr_pct":null,"fees":-21,"final_equity":102588.64,"max_drawdown_pct":null,"sharpe":null,"sortino":null,"total_return_pct":2.59},"name":"SPY covered call + cash-secured put (#15)","notes":"2 combined call fills, 9 combined put fills. 2.59% is the strategy's own return, not excess over buy-and-hold; SPY was +10.39% in calendar Q1 2024 per the tracker, so this trailed by about 7.8 points. PSR 44.24%, flagged likely overfitting (21 parameters). Not yet logged in the Buy-and-Hold Options Research Tracker.","parameters":{},"project_url":null,"resolution":null,"run_id":"Creative Red Orange Scorpion","start":"2024-01-02","status":"verified_pilot","strategy":"Combined covered call + cash-secured put overlay","symbol":"SPY"},{"benchmark":"SPY","code":null,"end":"2024-03-31","engine":"QuantConnect LEAN","fills":{"entries":null,"exits":null,"orders":null},"id":"qc-spy-repurchase-2024q1","initial_cash":100000,"metrics":{"cagr_pct":null,"fees":null,"final_equity":null,"max_drawdown_pct":null,"sharpe":null,"sortino":null,"total_return_pct":9.41},"name":"SPY options pilot: repurchase","notes":"Q1 2024 pilot from the Buy-and-Hold Options Research Tracker; SPY control +10.39% same quarter.","parameters":{},"project_url":null,"resolution":null,"run_id":null,"start":"2024-01-01","status":"verified_pilot","strategy":"Covered-call repurchase variant","symbol":"SPY"},{"benchmark":"SPY","code":null,"end":"2024-03-31","engine":"QuantConnect LEAN","fills":{"entries":null,"exits":null,"orders":null},"id":"qc-spy-30delta-2024q1","initial_cash":100000,"metrics":{"cagr_pct":null,"fees":null,"final_equity":null,"max_drawdown_pct":null,"sharpe":null,"sortino":null,"total_return_pct":9.61},"name":"SPY options pilot: 30-delta sweep","notes":"Q1 2024 pilot; SPY control +10.39% same quarter.","parameters":{"target_delta":0.3},"project_url":null,"resolution":null,"run_id":null,"start":"2024-01-01","status":"verified_pilot","strategy":"30-delta covered-call variant","symbol":"SPY"},{"benchmark":"SPY","code":null,"end":"2024-03-31","engine":"QuantConnect LEAN","fills":{"entries":null,"exits":null,"orders":null},"id":"qc-spy-entry-filters-2024q1","initial_cash":100000,"metrics":{"cagr_pct":null,"fees":null,"final_equity":null,"max_drawdown_pct":null,"sharpe":null,"sortino":null,"total_return_pct":10.04},"name":"SPY options pilot: entry filters","notes":"Q1 2024 pilot; SPY control +10.39% same quarter.","parameters":{},"project_url":null,"resolution":null,"run_id":null,"start":"2024-01-01","status":"verified_pilot","strategy":"Covered call with entry filters","symbol":"SPY"},{"benchmark":"SPY","code":null,"end":"2024-03-31","engine":"QuantConnect LEAN","fills":{"entries":null,"exits":null,"orders":null},"id":"qc-spy-exits-rolls-2024q1","initial_cash":100000,"metrics":{"cagr_pct":null,"fees":null,"final_equity":null,"max_drawdown_pct":null,"sharpe":null,"sortino":null,"total_return_pct":10.51},"name":"SPY options pilot: exits and rolls","notes":"Only Q1 2024 pilot above the SPY control (+10.39%); one quarter is a pilot, not proof.","parameters":{},"project_url":null,"resolution":null,"run_id":null,"start":"2024-01-01","status":"verified_pilot","strategy":"Covered call, exits-and-rolls variant","symbol":"SPY"},{"benchmark":null,"code":null,"end":null,"engine":"Market Lens Pro backtester","fills":{"entries":1,"exits":null,"orders":1},"id":"mlp-vxx-ema-cross-2026-11","initial_cash":null,"metrics":{"cagr_pct":null,"fees":null,"final_equity":null,"max_drawdown_pct":null,"sharpe":-0.71,"sortino":null,"total_return_pct":-19.57},"name":"VXX EMA crossover (Market Lens Pro engine)","notes":"Different engine and window from the QuantConnect runs; kept for reference, do not rank against LEAN results. 1 trade, deterministic across runs.","parameters":{},"project_url":"https://mikesheer001-source.github.io/market-lens-pro/","resolution":null,"run_id":null,"start":null,"status":"verified_pilot","strategy":"EMA crossover","symbol":"VXX"}],"notes":"One record per backtest run. Status: planned, running, failed, completed_no_fills, verified_pilot, verified_full_window. Metrics stay null until a completed result is verified in the source engine. Do not compare runs across different windows, capital, or cost models without noting it.","schema_version":1,"updated":"2026-12-28"}
+{
+  "backtests": [
+    {
+      "benchmark": "SPY",
+      "code": "strategies/vxx_rsi_parameter_pilot.py",
+      "end": "2025-12-31",
+      "engine": "QuantConnect LEAN (cloud)",
+      "fills": {
+        "entries": 121,
+        "exits": 120,
+        "orders": 241
+      },
+      "id": "qc-vxx-rsi2-pilot-2026-12-28",
+      "initial_cash": 100000,
+      "metrics": {
+        "total_return_pct": -1.549,
+        "cagr_pct": -0.223,
+        "max_drawdown_pct": 38.4,
+        "sharpe": -0.028,
+        "sortino": -0.028,
+        "final_equity": 98450.75,
+        "fees": 905.23
+      },
+      "name": "VXX RSI(2) parameter pilot",
+      "notes": "First pilot of the parameter sweep: entry RSI and take-profit are swept one factor at a time, then the best neighbourhood is run across VIXY, UVXY, UVIX, VIXM, VXZ, SVXY, SVIX, SVOL with SPY as control. Signal from completed daily bar. Completed 2026-12-28 in QuantConnect (LEAN 2.5.0.0.18369), warm-up from 2018-11-15. Win rate 52%, average win +5.09%, average loss -5.04%. One position still open at end (121 entries, 120 exits; holdings $93,280.28, unrealized +$687.18), so final equity includes the open position. Baseline for the sweep: roughly flat over 7 years with a 38.4% drawdown \u2014 entry/take-profit parameters need to beat this, not just be positive in a sub-period.",
+      "parameters": {
+        "entry_rsi_below": 10,
+        "exit_rsi_above": 70,
+        "max_hold_days": 10,
+        "position_pct": 95,
+        "rsi_period": 2,
+        "stop_loss_pct": 10,
+        "take_profit_pct": 10
+      },
+      "project_url": "https://www.quantconnect.com/project/41809244/code",
+      "resolution": "daily",
+      "run_id": "Upgraded Apricot Dinosaur (dd500070c78a07f1cd21e16b749028e0)",
+      "start": "2019-01-01",
+      "status": "verified_full_window",
+      "strategy": "RSI mean reversion, long only",
+      "symbol": "VXX"
+    },
+    {
+      "benchmark": "SPY",
+      "code": null,
+      "end": "2024-03-29",
+      "engine": "QuantConnect LEAN",
+      "fills": {
+        "entries": null,
+        "exits": null,
+        "orders": 11
+      },
+      "id": "qc-spy-combined-15-2024q1",
+      "initial_cash": 100000,
+      "metrics": {
+        "cagr_pct": null,
+        "fees": -21,
+        "final_equity": 102588.64,
+        "max_drawdown_pct": null,
+        "sharpe": null,
+        "sortino": null,
+        "total_return_pct": 2.59
+      },
+      "name": "SPY covered call + cash-secured put (#15)",
+      "notes": "2 combined call fills, 9 combined put fills. 2.59% is the strategy's own return, not excess over buy-and-hold; SPY was +10.39% in calendar Q1 2024 per the tracker, so this trailed by about 7.8 points. PSR 44.24%, flagged likely overfitting (21 parameters). Not yet logged in the Buy-and-Hold Options Research Tracker.",
+      "parameters": {},
+      "project_url": null,
+      "resolution": null,
+      "run_id": "Creative Red Orange Scorpion",
+      "start": "2024-01-02",
+      "status": "verified_pilot",
+      "strategy": "Combined covered call + cash-secured put overlay",
+      "symbol": "SPY"
+    },
+    {
+      "benchmark": "SPY",
+      "code": null,
+      "end": "2024-03-31",
+      "engine": "QuantConnect LEAN",
+      "fills": {
+        "entries": null,
+        "exits": null,
+        "orders": null
+      },
+      "id": "qc-spy-repurchase-2024q1",
+      "initial_cash": 100000,
+      "metrics": {
+        "cagr_pct": null,
+        "fees": null,
+        "final_equity": null,
+        "max_drawdown_pct": null,
+        "sharpe": null,
+        "sortino": null,
+        "total_return_pct": 9.41
+      },
+      "name": "SPY options pilot: repurchase",
+      "notes": "Q1 2024 pilot from the Buy-and-Hold Options Research Tracker; SPY control +10.39% same quarter.",
+      "parameters": {},
+      "project_url": null,
+      "resolution": null,
+      "run_id": null,
+      "start": "2024-01-01",
+      "status": "verified_pilot",
+      "strategy": "Covered-call repurchase variant",
+      "symbol": "SPY"
+    },
+    {
+      "benchmark": "SPY",
+      "code": null,
+      "end": "2024-03-31",
+      "engine": "QuantConnect LEAN",
+      "fills": {
+        "entries": null,
+        "exits": null,
+        "orders": null
+      },
+      "id": "qc-spy-30delta-2024q1",
+      "initial_cash": 100000,
+      "metrics": {
+        "cagr_pct": null,
+        "fees": null,
+        "final_equity": null,
+        "max_drawdown_pct": null,
+        "sharpe": null,
+        "sortino": null,
+        "total_return_pct": 9.61
+      },
+      "name": "SPY options pilot: 30-delta sweep",
+      "notes": "Q1 2024 pilot; SPY control +10.39% same quarter.",
+      "parameters": {
+        "target_delta": 0.3
+      },
+      "project_url": null,
+      "resolution": null,
+      "run_id": null,
+      "start": "2024-01-01",
+      "status": "verified_pilot",
+      "strategy": "30-delta covered-call variant",
+      "symbol": "SPY"
+    },
+    {
+      "benchmark": "SPY",
+      "code": null,
+      "end": "2024-03-31",
+      "engine": "QuantConnect LEAN",
+      "fills": {
+        "entries": null,
+        "exits": null,
+        "orders": null
+      },
+      "id": "qc-spy-entry-filters-2024q1",
+      "initial_cash": 100000,
+      "metrics": {
+        "cagr_pct": null,
+        "fees": null,
+        "final_equity": null,
+        "max_drawdown_pct": null,
+        "sharpe": null,
+        "sortino": null,
+        "total_return_pct": 10.04
+      },
+      "name": "SPY options pilot: entry filters",
+      "notes": "Q1 2024 pilot; SPY control +10.39% same quarter.",
+      "parameters": {},
+      "project_url": null,
+      "resolution": null,
+      "run_id": null,
+      "start": "2024-01-01",
+      "status": "verified_pilot",
+      "strategy": "Covered call with entry filters",
+      "symbol": "SPY"
+    },
+    {
+      "benchmark": "SPY",
+      "code": null,
+      "end": "2024-03-31",
+      "engine": "QuantConnect LEAN",
+      "fills": {
+        "entries": null,
+        "exits": null,
+        "orders": null
+      },
+      "id": "qc-spy-exits-rolls-2024q1",
+      "initial_cash": 100000,
+      "metrics": {
+        "cagr_pct": null,
+        "fees": null,
+        "final_equity": null,
+        "max_drawdown_pct": null,
+        "sharpe": null,
+        "sortino": null,
+        "total_return_pct": 10.51
+      },
+      "name": "SPY options pilot: exits and rolls",
+      "notes": "Only Q1 2024 pilot above the SPY control (+10.39%); one quarter is a pilot, not proof.",
+      "parameters": {},
+      "project_url": null,
+      "resolution": null,
+      "run_id": null,
+      "start": "2024-01-01",
+      "status": "verified_pilot",
+      "strategy": "Covered call, exits-and-rolls variant",
+      "symbol": "SPY"
+    },
+    {
+      "benchmark": null,
+      "code": null,
+      "end": null,
+      "engine": "Market Lens Pro backtester",
+      "fills": {
+        "entries": 1,
+        "exits": null,
+        "orders": 1
+      },
+      "id": "mlp-vxx-ema-cross-2026-11",
+      "initial_cash": null,
+      "metrics": {
+        "cagr_pct": null,
+        "fees": null,
+        "final_equity": null,
+        "max_drawdown_pct": null,
+        "sharpe": -0.71,
+        "sortino": null,
+        "total_return_pct": -19.57
+      },
+      "name": "VXX EMA crossover (Market Lens Pro engine)",
+      "notes": "Different engine and window from the QuantConnect runs; kept for reference, do not rank against LEAN results. 1 trade, deterministic across runs.",
+      "parameters": {},
+      "project_url": "https://mikesheer001-source.github.io/market-lens-pro/",
+      "resolution": null,
+      "run_id": null,
+      "start": null,
+      "status": "verified_pilot",
+      "strategy": "EMA crossover",
+      "symbol": "VXX"
+    }
+  ],
+  "notes": "One record per backtest run. Status: planned, running, failed, completed_no_fills, verified_pilot, verified_full_window. Metrics stay null until a completed result is verified in the source engine. Do not compare runs across different windows, capital, or cost models without noting it.",
+  "schema_version": 1,
+  "updated": "2026-12-28"
+}

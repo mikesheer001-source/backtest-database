@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtest Database</title>
+<meta name="description" content="Every backtest run in one place: strategy, parameters, metrics, fills and notes.">
+<style>
+:root{--bg:#0b0f14;--panel:#121922;--panel2:#182231;--text:#f2f6fb;--muted:#a9b8c9;--accent:#ffb454;--good:#4ade80;--bad:#f87171;--line:#263447;--focus:#7dd3fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{padding:2rem 1.25rem 1rem;max-width:1180px;margin:auto}
+h1{font-size:2.4rem;line-height:1.1;margin:.2rem 0}.sub{color:var(--muted);max-width:70ch}
+main{max-width:1180px;margin:auto;padding:0 1.25rem 3rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1rem 0}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.stat b{font-size:1.8rem;display:block}.stat span{color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0}
+input,select,button,textarea{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;font:inherit}
+button{cursor:pointer;background:var(--accent);color:#1a1205;border:0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1rem}
+.card h2{font-size:1.25rem;margin:.35rem 0}.meta{color:var(--muted);font-size:.95rem}
+.badge{display:inline-block;padding:.12rem .55rem;border-radius:999px;border:1px solid var(--line);font-size:.85rem;font-weight:700}
+.running{color:var(--accent)}.verified_pilot,.verified_full_window{color:var(--good)}.failed{color:var(--bad)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .9rem;margin:.8rem 0}.metrics div{display:flex;justify-content:space-between;gap:.5rem}
+.metrics span{color:var(--muted)}details{margin-top:.6rem}summary{cursor:pointer;color:var(--accent);font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;background:#0a0e13;padding:.8rem;border-radius:10px;font-size:.9rem}
+section.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-top:1.5rem}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem}label{display:grid;gap:.25rem;color:var(--muted)}
+footer{color:var(--muted);max-width:1180px;margin:auto;padding:0 1.25rem 2rem}
+</style>
+</head>
+<body>
+<header>
+<div class="badge">QuantConnect · LEAN · parameter sweeps</div>
+<h1>Backtest Database</h1>
+<p class="sub">Every run in one place — strategy, parameters, entry and take-profit settings, verified metrics and fills. Metrics stay blank until a completed result is checked in the source engine, and pilots are never ranked against full-window runs.</p>
+</header>
+<main>
+<div class="stats" id="stats" aria-label="Summary"></div>
+<div class="controls">
+<input id="q" type="search" placeholder="Search strategy, symbol, notes…" aria-label="Search backtests" size="32">
+<select id="symbol" aria-label="Filter by symbol"><option value="">All symbols</option></select>
+<select id="status" aria-label="Filter by status"><option value="">All statuses</option></select>
+<select id="sort" aria-label="Sort backtests">
+<option value="new">Newest first</option><option value="return">Total return</option>
+<option value="sharpe">Sharpe</option><option value="drawdown">Max drawdown (least bad)</option>
+</select>
+</div>
+<div class="grid" id="grid"></div>
+<p id="empty" hidden>No runs match that filter.</p>
+
+<section class="panel">
+<h2>Add a run to the database</h2>
+<p class="sub">GitHub Pages is static, so this form builds the JSON record for <code>data/backtests.json</code>. Copy it into that file's <code>backtests</code> array and push — the site updates itself. Or just tell Muse the result and it will add it.</p>
+<form id="add">
+<label>Name<input name="name" required placeholder="VXX RSI(2) entry 15, TP 5%"></label>
+<label>Symbol<input name="symbol" required placeholder="VXX"></label>
+<label>Strategy<input name="strategy" placeholder="RSI mean reversion, long only"></label>
+<label>Status<select name="status"><option>planned</option><option>running</option><option>verified_pilot</option><option>verified_full_window</option><option>completed_no_fills</option><option>failed</option></select></label>
+<label>Start<input name="start" type="date"></label>
+<label>End<input name="end" type="date"></label>
+<label>Total return %<input name="total_return_pct" type="number" step="any"></label>
+<label>Sharpe<input name="sharpe" type="number" step="any"></label>
+<label>Max drawdown %<input name="max_drawdown_pct" type="number" step="any"></label>
+<label>Orders / fills<input name="orders" type="number" step="1"></label>
+<button type="submit">Build JSON record</button>
+</form>
+<pre id="out" aria-live="polite"></pre>
+<button id="copy" hidden>Copy JSON</button>
+</section>
+</main>
+<footer>Data: <a href="data/backtests.json">data/backtests.json</a> · Strategy code lives in <code>strategies/</code> · Historical simulation only — backtests do not establish future profitability.</footer>
+<script>
+const fmt=(v,suffix='')=>v===null||v===undefined?'—':v+suffix;
+const money=v=>v===null||v===undefined?'—':'$'+Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+let runs=[];
+async function load(){
+  const r=await fetch('data/backtests.json'); const d=await r.json(); runs=d.backtests;
+  const symbols=[...new Set(runs.map(x=>x.symbol).filter(Boolean))].sort();
+  const statuses=[...new Set(runs.map(x=>x.status).filter(Boolean))].sort();
+  for(const s of symbols) symbol.insertAdjacentHTML('beforeend',`<option>${s}</option>`);
+  for(const s of statuses) status.insertAdjacentHTML('beforeend',`<option>${s}</option>`);
+  render();
+}
+function render(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const sym=document.getElementById('symbol').value, st=document.getElementById('status').value, sort=document.getElementById('sort').value;
+  let list=runs.filter(x=>(!sym||x.symbol===sym)&&(!st||x.status===st)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+  const key={return:x=>x.metrics.total_return_pct,sharpe:x=>x.metrics.sharpe,drawdown:x=>x.metrics.max_drawdown_pct}[sort];
+  if(key) list=[...list].sort((a,b)=>(key(b)??-Infinity)-(key(a)??-Infinity));
+  const verified=runs.filter(x=>x.status.startsWith('verified')).length;
+  stats.innerHTML=[[runs.length,'runs in database'],[verified,'verified results'],[runs.filter(x=>x.status==='running').length,'running now'],[new Set(runs.map(x=>x.symbol)).size,'symbols']]
+    .map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  grid.innerHTML=list.map(x=>`<article class="card">
+    <span class="badge ${x.status}">${x.status.replaceAll('_',' ')}</span> <span class="badge">${x.symbol||'—'}</span>
+    <h2>${x.name}</h2>
+    <div class="meta">${x.strategy||''}<br>${x.engine||''} · ${x.start||'?'} → ${x.end||'?'}${x.resolution?' · '+x.resolution:''} · benchmark ${x.benchmark||'—'}</div>
+    <div class="metrics">
+      <div><span>Total return</span><b>${fmt(x.metrics.total_return_pct,'%')}</b></div>
+      <div><span>CAGR</span><b>${fmt(x.metrics.cagr_pct,'%')}</b></div>
+      <div><span>Sharpe</span><b>${fmt(x.metrics.sharpe)}</b></div>
+      <div><span>Sortino</span><b>${fmt(x.metrics.sortino)}</b></div>
+      <div><span>Max drawdown</span><b>${fmt(x.metrics.max_drawdown_pct,'%')}</b></div>
+      <div><span>Final equity</span><b>${money(x.metrics.final_equity)}</b></div>
+      <div><span>Orders</span><b>${fmt(x.fills.orders)}</b></div>
+      <div><span>Entries / exits</span><b>${fmt(x.fills.entries)} / ${fmt(x.fills.exits)}</b></div>
+    </div>
+    ${Object.keys(x.parameters||{}).length?`<div class="meta">Parameters: ${Object.entries(x.parameters).map(([k,v])=>k+'='+v).join(', ')}</div>`:''}
+    <details><summary>Notes &amp; provenance</summary><p>${x.notes||''}</p>
+    ${x.run_id?`<p class="meta">Run: ${x.run_id}</p>`:''}
+    ${x.code?`<p><a href="${x.code}">Strategy code</a></p>`:''}
+    ${x.project_url?`<p><a href="${x.project_url}">Project</a></p>`:''}</details>
+  </article>`).join('');
+  empty.hidden=list.length>0;
+}
+for(const id of ['q','symbol','status','sort']) document.getElementById(id).addEventListener('input',render);
+add.addEventListener('submit',e=>{
+  e.preventDefault(); const f=new FormData(add), num=k=>f.get(k)===''?null:Number(f.get(k));
+  const rec={id:'run-'+Date.now(),name:f.get('name'),engine:'QuantConnect LEAN (cloud)',strategy:f.get('strategy'),
+    symbol:f.get('symbol').toUpperCase(),benchmark:'SPY',status:f.get('status'),start:f.get('start')||null,end:f.get('end')||null,
+    resolution:'daily',initial_cash:100000,parameters:{},
+    metrics:{total_return_pct:num('total_return_pct'),cagr_pct:null,max_drawdown_pct:num('max_drawdown_pct'),sharpe:num('sharpe'),sortino:null,final_equity:null,fees:null},
+    fills:{entries:null,exits:null,orders:num('orders')},run_id:null,project_url:null,code:null,notes:''};
+  out.textContent=JSON.stringify(rec,null,2)+','; copy.hidden=false;
+});
+copy.addEventListener('click',()=>navigator.clipboard.writeText(out.textContent));
+load().catch(e=>{grid.innerHTML='<p>Could not load data/backtests.json — serve this folder over HTTP, not file://.</p>';});
+</script>
+</body>
+</html>

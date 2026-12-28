@@ -74,6 +74,26 @@ form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));g
 form.add label{display:grid;gap:.3rem;color:var(--muted);font-weight:600}
 .notice{border-left:6px solid var(--accent);background:var(--panel2);
   padding:.8rem 1rem;border-radius:0 12px 12px 0;margin:1rem 0}
+.viewtoggle{display:flex;gap:.5rem;align-items:center;padding-bottom:.7rem}
+.viewtoggle-label{color:var(--muted);font-size:1rem;font-weight:600}
+.viewtoggle button[aria-pressed="true"]{background:var(--accent);color:#1a1205;border:0}
+.coleditor{flex-basis:100%;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:.8rem 1.1rem}
+.coleditor summary{cursor:pointer;color:var(--accent);font-weight:700;padding:.3rem 0}
+.coleditor-list{list-style:none;margin:.8rem 0;padding:0;display:grid;gap:.5rem}
+.coleditor-list li{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:.55rem .8rem}
+.coleditor-list .colname{font-weight:700;min-width:11rem}
+.coleditor-list .colpos{color:var(--muted);font-size:.95rem}
+.coleditor-list button{padding:.45rem .7rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.tablewrap table{margin-top:0;min-width:720px}
+.tablewrap th[scope="row"]{text-align:left;font-weight:600}
+
+.tablewrap tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
+.tablewrap th button{background:none;color:var(--text);border:0;padding:.2rem;font:inherit;font-weight:700;cursor:pointer}
+.tablewrap td,.tablewrap th{white-space:nowrap}
+.tablewrap th[scope="row"]{white-space:normal;min-width:16rem}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -105,36 +125,28 @@ form.add label{display:grid;gap:.3rem;color:var(--muted);font-weight:600}
     <label>Sort by
       <select id="sortBy">
         <option value="new">Newest first</option>
-        <option value="total_return_pct">Total return</option>
-        <option value="cagr_pct">CAGR</option>
-        <option value="sharpe">Sharpe</option>
-        <option value="sortino">Sortino</option>
-        <option value="profit_factor">Profit factor</option>
-        <option value="win_rate_pct">Win rate</option>
-        <option value="expectancy">Expectancy</option>
-        <option value="avg_win_pct">Average win</option>
-        <option value="avg_loss_pct">Average loss</option>
-        <option value="profit_loss_ratio">Profit/loss ratio</option>
-        <option value="alpha">Alpha</option>
-        <option value="beta">Beta</option>
-        <option value="information_ratio">Information ratio</option>
-        <option value="psr_pct">Probabilistic Sharpe (PSR)</option>
-        <option value="max_drawdown_pct">Max drawdown (least bad first)</option>
-        <option value="final_equity">Final equity</option>
-        <option value="fees">Fees</option>
-        <option value="orders">Orders / trades</option>
-        <option value="start">Start date</option>
-        <option value="end">End date</option>
-        <option value="symbol">Symbol</option>
-        <option value="name">Name</option>
+        <option value="return">Total return (best first)</option>
+        <option value="sharpe">Sharpe (best first)</option>
+        <option value="drawdown">Max drawdown (least bad first)</option>
+        <option value="profit_factor">Profit factor (best first)</option>
       </select>
     </label>
-    <label>Order
-      <select id="sortDir">
-        <option value="desc">High to low</option>
-        <option value="asc">Low to high</option>
-      </select>
-    </label>
+<div class="viewtoggle" role="group" aria-label="Runs view">
+  <span class="viewtoggle-label" id="viewToggleLabel">View</span>
+  <button type="button" class="secondary" id="viewCardsBtn" aria-pressed="true">Cards</button>
+  <button type="button" class="secondary" id="viewTableBtn" aria-pressed="false">Table</button>
+</div>
+<details class="coleditor" id="colEditor">
+  <summary>Edit table columns (order and visibility)</summary>
+  <p class="sub">Use “Move earlier” / “Move later” to reorder columns, and the
+  checkboxes to show or hide them. Changes apply immediately and are saved
+  on this device.</p>
+  <ol class="coleditor-list" id="colEditorList"></ol>
+  <p>
+    <button type="button" class="secondary" id="colResetBtn">Reset columns to default</button>
+  </p>
+  <p class="visually-hidden" id="colEditorStatus" aria-live="polite"></p>
+</details>
     <label class="checkline">
       <input type="checkbox" id="showDrawdown"> Show drawdown under each curve
     </label>
@@ -142,8 +154,8 @@ form.add label{display:grid;gap:.3rem;color:var(--muted);font-weight:600}
 
   <h2 id="runsHeading" tabindex="-1">Runs</h2>
   <p class="sub" id="compareHint">Tick “Compare” on up to 4 runs to overlay their equity curves below.</p>
-  <p class="sub" id="sortStatus" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
+  <div class="tablewrap" id="tableWrap" hidden></div>
   <p id="emptyMsg" hidden>No runs match that filter.</p>
   <p id="loadError" class="notice" hidden></p>
 
@@ -464,9 +476,7 @@ function cardHtml(run) {
       ariaLabel: summary,
       showDrawdown: el("showDrawdown").checked
     }) + "<figcaption>" + esc(summary) +
-      (curve && curve.source === "local-engine"
-        ? " <b>Local-engine curve</b> — actual series from the simulator that produced these metrics."
-        : equityNote ? " <b>Replica curve</b> — see “About the equity curves” at the top." : "") +
+      (equityNote ? " <b>Replica curve</b> — see “About the equity curves” at the top." : "") +
       "</figcaption></figure>");
   } else {
     h.push('<div class="nocurve">No equity curve saved for this run yet' +
@@ -521,52 +531,49 @@ function renderStats() {
   }).join("");
 }
 
-function sortValue(run, sort) {
-  var m = metricsOf(run), f = fillsOf(run);
-  if (sort === "orders") return num(f.orders);
-  if (sort === "max_drawdown_pct") {
-    var dd = num(m.max_drawdown_pct);
-    return dd === null ? null : -Math.abs(dd); /* high-to-low = least bad first */
-  }
-  if (sort === "start" || sort === "end") return run[sort] || null;
-  if (sort === "symbol" || sort === "name") return run[sort] || null;
-  return num(m[sort]);
-}
-
 function render() {
   var q = el("searchBox").value.toLowerCase();
   var sym = el("filterSymbol").value, st = el("filterStatus").value, sort = el("sortBy").value;
-  var dir = el("sortDir").value === "asc" ? 1 : -1;
   var list = runs.filter(function (r) {
     return (!sym || r.symbol === sym) && (!st || r.status === st) &&
       (!q || JSON.stringify(r).toLowerCase().indexOf(q) !== -1);
   });
-  if (sort === "new") {
+  var keyFn = {
+    "return": function (r) { return num(metricsOf(r).total_return_pct); },
+    sharpe: function (r) { return num(metricsOf(r).sharpe); },
+    profit_factor: function (r) { return num(metricsOf(r).profit_factor); }
+  }[sort];
+  if (keyFn) {
+    list = list.slice().sort(function (a, b) {
+      var ka = keyFn(a), kb = keyFn(b);
+      if (ka === null && kb === null) return 0;
+      if (ka === null) return 1;
+      if (kb === null) return -1;
+      return kb - ka;
+    });
+  } else if (sort === "drawdown") {
+    list = list.slice().sort(function (a, b) {
+      var ka = num(metricsOf(a).max_drawdown_pct), kb = num(metricsOf(b).max_drawdown_pct);
+      if (ka === null && kb === null) return 0;
+      if (ka === null) return 1;
+      if (kb === null) return -1;
+      return ka - kb; /* least bad first */
+    });
+  } else { /* newest: latest end date first, file order as tiebreak */
     list = list.slice().sort(function (a, b) {
       return String(b.end || "").localeCompare(String(a.end || ""));
     });
-  } else {
-    list = list.slice().sort(function (a, b) {
-      var ka = sortValue(a, sort), kb = sortValue(b, sort);
-      if (ka === null && kb === null) return 0;
-      if (ka === null) return 1;   /* missing metrics always last */
-      if (kb === null) return -1;
-      if (typeof ka === "string" || typeof kb === "string")
-        return dir * String(ka).localeCompare(String(kb));
-      return dir * (ka - kb);
-    });
   }
-  var sortLabel = el("sortBy").selectedOptions[0].textContent;
-  el("sortStatus").textContent = list.length + " run(s) shown, sorted by " + sortLabel +
-    (sort === "new" ? "." : dir === 1 ? ", low to high." : ", high to low.") +
-    " Runs missing that metric go last.";
-  try {
-    localStorage.setItem("backtestSort", sort);
-    localStorage.setItem("backtestSortDir", el("sortDir").value);
-  } catch (e) {}
-  el("grid").innerHTML = list.map(cardHtml).join("");
+  if (typeof viewState !== "undefined" && viewState.view === "table") {
+    el("grid").innerHTML = "";
+    el("tableWrap").innerHTML = tableHtml(list);
+    wireTableSort();
+  } else {
+    el("tableWrap").innerHTML = "";
+    el("grid").innerHTML = list.map(cardHtml).join("");
+  }
   el("emptyMsg").hidden = list.length > 0;
-  var toggles = el("grid").querySelectorAll(".compareToggle");
+  var toggles = document.querySelectorAll(".compareToggle");
   Array.prototype.forEach.call(toggles, function (t) {
     t.addEventListener("change", function () {
       var id = t.getAttribute("data-run-id");
@@ -710,15 +717,248 @@ async function loadCode() {
   }
 }
 
+
+/* ---------- table view (Team A renderer, Team B columns) ---------- */
+var tableSort = { id: null, dir: 1, stage: 0 };
+function tableHtml(list) {
+  var cols = visibleColumns();
+  var rows = list.slice();
+  if (tableSort.id) {
+    var col = columnById(tableSort.id);
+    if (col && col.sortValue) rows.sort(function (a, b) {
+      var ka = col.sortValue(a), kb = col.sortValue(b);
+      if (ka === null && kb === null) return 0;
+      if (ka === null) return 1;
+      if (kb === null) return -1;
+      return (ka - kb) * tableSort.dir;
+    });
+  }
+  var head = '<th scope="col">Compare</th>' + cols.map(function (c) {
+    var sorted = tableSort.id === c.id;
+    var aria = sorted ? ' aria-sort="' + (tableSort.dir === 1 ? "ascending" : "descending") + '"' : "";
+    var label = esc(c.label) + (sorted ? (tableSort.dir === 1 ? " ↑" : " ↓") : "");
+    return "<th scope=\"col\"" + aria + ">" + (c.sortValue
+      ? '<button type="button" data-sort-col="' + c.id + '" aria-label="Sort by ' + esc(c.label) + '">' + label + "</button>"
+      : label) + "</th>";
+  }).join("");
+  var body = rows.map(function (run) {
+    var checked = compareIds.indexOf(run.id) !== -1;
+    var full = !checked && compareIds.length >= 4;
+    var cells = cols.map(function (c, i) {
+      return i === 0 && c.id === "name"
+        ? '<th scope="row">' + c.value(run) + "</th>"
+        : "<td>" + c.value(run) + "</td>";
+    }).join("");
+    return "<tr>" + '<td><input type="checkbox" class="compareToggle" data-run-id="' + esc(run.id) + '"' +
+      (checked ? " checked" : "") + (full ? " disabled" : "") +
+      ' aria-label="Compare ' + esc(run.name) + '"></td>' + cells + "</tr>";
+  }).join("");
+  return '<table><caption class="visually-hidden">Backtest runs table, ' + rows.length +
+    ' shown. Activate a column heading to sort; activate again to reverse; a third time clears.</caption>' +
+    "<thead><tr>" + head + "</tr></thead><tbody>" + body + "</tbody></table>";
+}
+function wireTableSort() {
+  Array.prototype.forEach.call(el("tableWrap").querySelectorAll("button[data-sort-col]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-sort-col");
+      if (tableSort.id !== id) { tableSort = { id: id, dir: id === "drawdown" ? 1 : -1, stage: 1 }; }
+      else if (tableSort.stage === 1) { tableSort.dir *= -1; tableSort.stage = 2; }
+      else { tableSort = { id: null, dir: 1, stage: 0 }; }
+      render();
+    });
+  });
+}
+
+/* ---------- view toggle + column-order editor (Team B) ---------- */
+var TABLE_COLUMNS = [
+  { id:"name",    label:"Run",            locked:true,
+    value:function(r){ return esc(r.name); } },
+  { id:"symbol",  label:"Symbol",
+    value:function(r){ return esc(r.symbol || "—"); } },
+  { id:"status",  label:"Status",
+    value:function(r){ return esc(String(r.status||"").replace(/_/g," ")); } },
+  { id:"window",  label:"Window",
+    value:function(r){ return esc((r.start||"?") + " → " + (r.end||"?")); } },
+  { id:"return",  label:"Total return",
+    value:function(r){ var v=metricsOf(r).total_return_pct;
+      return '<span class="'+cls(v)+'">'+fmtSigned(v,"%")+"</span>"; },
+    sortValue:function(r){ return num(metricsOf(r).total_return_pct); } },
+  { id:"cagr",    label:"CAGR",
+    value:function(r){ var v=metricsOf(r).cagr_pct;
+      return '<span class="'+cls(v)+'">'+fmtSigned(v,"%")+"</span>"; },
+    sortValue:function(r){ return num(metricsOf(r).cagr_pct); } },
+  { id:"drawdown",label:"Max drawdown",
+    value:function(r){ return '<span class="neg">'+fmt(metricsOf(r).max_drawdown_pct,"%")+"</span>"; },
+    sortValue:function(r){ return num(metricsOf(r).max_drawdown_pct); } },
+  { id:"pf",      label:"Profit factor",
+    value:function(r){ return fmt(metricsOf(r).profit_factor); },
+    sortValue:function(r){ return num(metricsOf(r).profit_factor); } },
+  { id:"sharpe",  label:"Sharpe",
+    value:function(r){ return fmt(metricsOf(r).sharpe); },
+    sortValue:function(r){ return num(metricsOf(r).sharpe); } },
+  { id:"sortino", label:"Sortino",
+    value:function(r){ return fmt(metricsOf(r).sortino); },
+    sortValue:function(r){ return num(metricsOf(r).sortino); } },
+  { id:"winrate", label:"Win rate",
+    value:function(r){ return fmt(metricsOf(r).win_rate_pct,"%"); },
+    sortValue:function(r){ return num(metricsOf(r).win_rate_pct); } },
+  { id:"final",   label:"Final equity",
+    value:function(r){ return money(metricsOf(r).final_equity); },
+    sortValue:function(r){ return num(metricsOf(r).final_equity); } },
+  { id:"fees",    label:"Fees",
+    value:function(r){ return money(metricsOf(r).fees); },
+    sortValue:function(r){ return num(metricsOf(r).fees); } },
+  { id:"orders",  label:"Orders",
+    value:function(r){ return fmt(fillsOf(r).orders,"",0); },
+    sortValue:function(r){ return num(fillsOf(r).orders); } },
+  { id:"entries", label:"Entries / exits",
+    value:function(r){ var f=fillsOf(r);
+      return fmt(f.entries,"",0)+" / "+fmt(f.exits,"",0); } },
+  { id:"params",  label:"Parameters",
+    value:function(r){ var p=paramsOf(r);
+      return esc(Object.keys(p).map(function(k){return k+"="+p[k];}).join(", ") || "—"); } }
+];
+var VIEW_KEY = "backtest-db-view-v1";
+var viewState = loadViewState();
+
+function defaultViewState() {
+  return { view:"cards",
+           order:TABLE_COLUMNS.map(function(c){ return c.id; }),
+           hidden:["winrate","params"] };   /* sensible defaults; user can show */
+}
+function loadViewState() {
+  var s = defaultViewState(), raw = null;
+  try { raw = window.localStorage.getItem(VIEW_KEY); } catch (e) {}
+  if (!raw) return s;
+  try {
+    var p = JSON.parse(raw), known = {};
+    TABLE_COLUMNS.forEach(function(c){ known[c.id] = true; });
+    if (p.view === "table" || p.view === "cards") s.view = p.view;
+    if (Array.isArray(p.order)) {
+      var seen = {};
+      s.order = p.order.filter(function(id){
+        return known[id] && !seen[id] && (seen[id] = true);
+      });
+      TABLE_COLUMNS.forEach(function(c){           /* append columns added since save */
+        if (!seen[c.id]) s.order.push(c.id);
+      });
+    }
+    if (Array.isArray(p.hidden)) {
+      s.hidden = p.hidden.filter(function(id){
+        var c = columnById(id);
+        return c && !c.locked;
+      });
+    }
+  } catch (e) { /* corrupt state -> defaults */ }
+  return s;
+}
+function saveViewState() {
+  try { window.localStorage.setItem(VIEW_KEY, JSON.stringify(viewState)); } catch (e) {}
+}
+function columnById(id) {
+  return TABLE_COLUMNS.filter(function(c){ return c.id === id; })[0] || null;
+}
+function orderedColumns() {
+  return viewState.order.map(columnById).filter(Boolean);
+}
+function visibleColumns() {          /* <-- Team A table renderer consumes this */
+  return orderedColumns().filter(function(c){
+    return viewState.hidden.indexOf(c.id) === -1;
+  });
+}
+function announceColumns(msg) {
+  el("colEditorStatus").textContent = msg + " Visible columns in order: " +
+    visibleColumns().map(function(c){ return c.label; }).join(", ") + ".";
+}
+function moveColumn(id, dir, focusBtn) {
+  var i = viewState.order.indexOf(id), j = i + dir;
+  if (i < 0 || j < 0 || j >= viewState.order.length) return;
+  viewState.order.splice(i, 1);
+  viewState.order.splice(j, 0, id);
+  saveViewState();
+  renderColumnEditor();
+  render();                                   /* re-render cards/table */
+  var btn = el("colEditorList").querySelector(
+    'button[data-col="' + id + '"][data-dir="' + dir + '"]');
+  if (btn && !btn.disabled) btn.focus();
+  else if (focusBtn) {                        /* hit an end: focus the other direction */
+    var alt = el("colEditorList").querySelector(
+      'button[data-col="' + id + '"][data-dir="' + (-dir) + '"]');
+    if (alt) alt.focus();
+  }
+  announceColumns(columnById(id).label + " moved to position " + (j + 1) +
+                  " of " + viewState.order.length + ".");
+}
+function renderColumnEditor() {
+  var cols = orderedColumns();
+  el("colEditorList").innerHTML = cols.map(function(c, i) {
+    var shown = viewState.hidden.indexOf(c.id) === -1;
+    return "<li>" +
+      '<span class="colpos" aria-hidden="true">' + (i + 1) + ".</span>" +
+      '<span class="colname">' + esc(c.label) + "</span>" +
+      '<label class="checkline" style="padding:0">' +
+        '<input type="checkbox" data-col-show="' + c.id + '"' +
+          (shown ? " checked" : "") + (c.locked ? " disabled" : "") + "> Show" +
+          (c.locked ? " (always shown)" : "") +
+      "</label>" +
+      '<button type="button" class="secondary" data-col="' + c.id + '" data-dir="-1"' +
+        (i === 0 ? " disabled" : "") +
+        ' aria-label="Move ' + esc(c.label) + ' earlier"><span aria-hidden="true">←</span> Move earlier</button>' +
+      '<button type="button" class="secondary" data-col="' + c.id + '" data-dir="1"' +
+        (i === cols.length - 1 ? " disabled" : "") +
+        ' aria-label="Move ' + esc(c.label) + ' later">Move later <span aria-hidden="true">→</span></button>' +
+      "</li>";
+  }).join("");
+  Array.prototype.forEach.call(
+    el("colEditorList").querySelectorAll("button[data-col]"), function(b) {
+      b.addEventListener("click", function() {
+        moveColumn(b.getAttribute("data-col"), Number(b.getAttribute("data-dir")), b);
+      });
+    });
+  Array.prototype.forEach.call(
+    el("colEditorList").querySelectorAll("input[data-col-show]"), function(cb) {
+      cb.addEventListener("change", function() {
+        var id = cb.getAttribute("data-col-show");
+        if (cb.checked)
+          viewState.hidden = viewState.hidden.filter(function(x){ return x !== id; });
+        else if (viewState.hidden.indexOf(id) === -1)
+          viewState.hidden.push(id);
+        saveViewState();
+        render();
+        announceColumns(columnById(id).label + (cb.checked ? " shown." : " hidden."));
+      });
+    });
+}
+function setView(view, announce) {
+  viewState.view = (view === "table") ? "table" : "cards";
+  saveViewState();
+  el("viewCardsBtn").setAttribute("aria-pressed", viewState.view === "cards");
+  el("viewTableBtn").setAttribute("aria-pressed", viewState.view === "table");
+  el("grid").hidden = viewState.view !== "cards";
+  el("tableWrap").hidden = viewState.view !== "table";
+  el("compareHint").textContent = viewState.view === "table"
+    ? "Table view. Use “Edit table columns” above to reorder or hide columns."
+    : "Tick “Compare” on up to 4 runs to overlay their equity curves below.";
+  if (announce) announceColumns(viewState.view === "table"
+    ? "Table view." : "Cards view.");
+  render();
+}
+el("viewCardsBtn").addEventListener("click", function(){ setView("cards", true); });
+el("viewTableBtn").addEventListener("click", function(){ setView("table", true); });
+el("colResetBtn").addEventListener("click", function() {
+  var keepView = viewState.view;
+  viewState = defaultViewState();
+  viewState.view = keepView;
+  saveViewState();
+  renderColumnEditor();
+  render();
+  announceColumns("Columns reset to default order and visibility.");
+});
+renderColumnEditor();
+setView(viewState.view, false);   /* restore saved view on load; calls render() */
+
 /* ---------- wiring ---------- */
-try {
-  var savedSort = localStorage.getItem("backtestSort");
-  var savedDir = localStorage.getItem("backtestSortDir");
-  if (savedSort && el("sortBy").querySelector('option[value="' + savedSort + '"]'))
-    el("sortBy").value = savedSort;
-  if (savedDir === "asc" || savedDir === "desc") el("sortDir").value = savedDir;
-} catch (e) {}
-["searchBox", "filterSymbol", "filterStatus", "sortBy", "sortDir", "showDrawdown"].forEach(function (id) {
+["searchBox", "filterSymbol", "filterStatus", "sortBy", "showDrawdown"].forEach(function (id) {
   el(id).addEventListener("input", render);
   el(id).addEventListener("change", render);
 });

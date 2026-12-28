@@ -41,6 +41,206 @@
       "symbol": "VXX"
     },
     {
+      "id": "qc-vixy-rsi2-entry5-tp20-2026-12-28",
+      "name": "VIXY RSI(2) entry 5, take-profit 20% (sweep variant 6)",
+      "engine": "QuantConnect LEAN (cloud)",
+      "strategy": "RSI mean reversion, long only",
+      "symbol": "VIXY",
+      "benchmark": "SPY",
+      "status": "verified_full_window",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "parameters": {
+        "rsi_period": 2,
+        "entry_rsi_below": 5,
+        "exit_rsi_above": 70,
+        "take_profit_pct": 20,
+        "stop_loss_pct": 10,
+        "max_hold_days": 10,
+        "position_pct": 95
+      },
+      "metrics": {
+        "total_return_pct": 75.252,
+        "cagr_pct": 8.339,
+        "max_drawdown_pct": 41.4,
+        "sharpe": 0.249,
+        "sortino": 0.217,
+        "final_equity": 175252.14,
+        "fees": 951.12
+      },
+      "fills": {
+        "entries": 76,
+        "exits": 75,
+        "orders": 151
+      },
+      "run_id": "Hipster Apricot Galago (378425559342fcfde2dd3d718e559baa)",
+      "project_url": "https://www.quantconnect.com/project/41809244/code",
+      "code": "strategies/vxx_rsi_parameter_pilot.py",
+      "notes": "Same best VXX settings on VIXY: +75.252% vs VXX +56.499%, Sharpe 0.249 vs 0.182, drawdown 41.4% vs 46.4%, win rate 55%, avg win +5.89%, avg loss -4.84%, one position open at end. Cross-symbol consistency is encouraging but both are long-vol ETPs in the same window \u2014 not independent evidence."
+    },
+    {
+      "id": "qc-vxx-rsi2-entry5-tp20-2026-12-28",
+      "name": "VXX RSI(2) entry 5, take-profit 20% (sweep variant 5)",
+      "engine": "QuantConnect LEAN (cloud)",
+      "strategy": "RSI mean reversion, long only",
+      "symbol": "VXX",
+      "benchmark": "SPY",
+      "status": "verified_full_window",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "parameters": {
+        "rsi_period": 2,
+        "entry_rsi_below": 5,
+        "exit_rsi_above": 70,
+        "take_profit_pct": 20,
+        "stop_loss_pct": 10,
+        "max_hold_days": 10,
+        "position_pct": 95
+      },
+      "metrics": {
+        "total_return_pct": 56.499,
+        "cagr_pct": 6.603,
+        "max_drawdown_pct": 46.4,
+        "sharpe": 0.182,
+        "sortino": 0.159,
+        "final_equity": 156499.12,
+        "fees": 781.87
+      },
+      "fills": {
+        "entries": 72,
+        "exits": 71,
+        "orders": 143
+      },
+      "run_id": "Well Dressed Fluorescent Pink Caterpillar (3c736eb6e2837ecadb9049c27bea4b73)",
+      "project_url": "https://www.quantconnect.com/project/41809244/code",
+      "code": "strategies/vxx_rsi_parameter_pilot.py",
+      "notes": "Best VXX setting so far: TP20 (+56.499%) > TP10 (+38.668%) > TP5 (+23.136%) at entry<5, all with identical 46.4% drawdown, 143 orders, 52% win rate, avg loss -4.79%; avg win rose to +6.17%. RSI>70 exit fires before take-profit on many trades, so TP mainly lets the biggest winners run. Still a 46.4% drawdown for Sharpe 0.18 \u2014 validate on other vol symbols and holdout before trusting."
+    },
+    {
+      "id": "qc-vxx-rsi2-entry5-tp5-2026-12-28",
+      "name": "VXX RSI(2) entry 5, take-profit 5% (sweep variant 4)",
+      "engine": "QuantConnect LEAN (cloud)",
+      "strategy": "RSI mean reversion, long only",
+      "symbol": "VXX",
+      "benchmark": "SPY",
+      "status": "verified_full_window",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "parameters": {
+        "rsi_period": 2,
+        "entry_rsi_below": 5,
+        "exit_rsi_above": 70,
+        "take_profit_pct": 5,
+        "stop_loss_pct": 10,
+        "max_hold_days": 10,
+        "position_pct": 95
+      },
+      "metrics": {
+        "total_return_pct": 23.136,
+        "cagr_pct": 3.016,
+        "max_drawdown_pct": 46.4,
+        "sharpe": 0.03,
+        "sortino": 0.025,
+        "final_equity": 123136.25,
+        "fees": 625.74
+      },
+      "fills": {
+        "entries": 72,
+        "exits": 71,
+        "orders": 143
+      },
+      "run_id": "Upgraded Sky Blue Dogfish (0eb2e8317a6aabe93d34ae593ecd5f13)",
+      "project_url": "https://www.quantconnect.com/project/41809244/code",
+      "code": "strategies/vxx_rsi_parameter_pilot.py",
+      "notes": "Take-profit sweep at entry<5: TP5% (+23.136%) worse than TP10% (+38.668%), same 46.4% drawdown, same 143 orders/72 entries/71 exits, win rate 52%, avg win +5.42%, avg loss -4.79%. Daily-bar exits can gap past the take-profit threshold, so TP5 and TP10 often exit on the same bar."
+    },
+    {
+      "id": "qc-vxx-rsi2-entry5-2026-12-28",
+      "name": "VXX RSI(2) entry 5 (sweep variant 3)",
+      "engine": "QuantConnect LEAN (cloud)",
+      "strategy": "RSI mean reversion, long only",
+      "symbol": "VXX",
+      "benchmark": "SPY",
+      "status": "verified_full_window",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "parameters": {
+        "rsi_period": 2,
+        "entry_rsi_below": 5,
+        "exit_rsi_above": 70,
+        "take_profit_pct": 10,
+        "stop_loss_pct": 10,
+        "max_hold_days": 10,
+        "position_pct": 95
+      },
+      "metrics": {
+        "total_return_pct": 38.668,
+        "cagr_pct": 4.778,
+        "max_drawdown_pct": 46.4,
+        "sharpe": 0.107,
+        "sortino": 0.092,
+        "final_equity": 138668.13,
+        "fees": 698.32
+      },
+      "fills": {
+        "entries": 72,
+        "exits": 71,
+        "orders": 143
+      },
+      "run_id": "Ugly Red Orange Crocodile (a7f8033af27d1e3bc64232c484bb0ecc)",
+      "project_url": "https://www.quantconnect.com/project/41809244/code",
+      "code": "strategies/vxx_rsi_parameter_pilot.py",
+      "notes": "Tighter entry (<5) vs baseline <10 (-1.549%) and <15 (-74.531%): far better return and positive Sharpe, but drawdown rose to 46.4%. Win rate 52%, average win +5.77%, average loss -4.79%, one position open at end. Entry threshold is extremely sensitive (5/10/15 = +38.7%/-1.5%/-74.5%) \u2014 treat as a neighbourhood to validate, not a proven optimum; needs take-profit sweep, other symbols, and holdout checks."
+    },
+    {
+      "id": "qc-vxx-rsi2-entry15-2026-12-28",
+      "name": "VXX RSI(2) entry 15 (sweep variant 2)",
+      "engine": "QuantConnect LEAN (cloud)",
+      "strategy": "RSI mean reversion, long only",
+      "symbol": "VXX",
+      "benchmark": "SPY",
+      "status": "verified_full_window",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "parameters": {
+        "rsi_period": 2,
+        "entry_rsi_below": 15,
+        "exit_rsi_above": 70,
+        "take_profit_pct": 10,
+        "stop_loss_pct": 10,
+        "max_hold_days": 10,
+        "position_pct": 95
+      },
+      "metrics": {
+        "total_return_pct": -74.531,
+        "cagr_pct": -17.738,
+        "max_drawdown_pct": 75.2,
+        "sharpe": -0.515,
+        "sortino": -0.546,
+        "final_equity": 25468.71,
+        "fees": 504.13
+      },
+      "fills": {
+        "entries": 145,
+        "exits": 144,
+        "orders": 289
+      },
+      "run_id": "Geeky Black Hornet (85ec53f11bb7df256e6095394ddc03c4)",
+      "project_url": "https://www.quantconnect.com/project/41809244/code",
+      "code": "strategies/vxx_rsi_parameter_pilot.py",
+      "notes": "One-factor sweep from baseline entry RSI<10 (-1.549%): loosening entry to <15 was materially worse on every metric. Win rate 46%, average win +4.64%, average loss -5.32%, one position open at end. Extreme sensitivity to entry threshold \u2014 do not trust a single 'best' entry value without neighbourhood and holdout checks."
+    },
+    {
       "benchmark": "SPY",
       "code": null,
       "end": "2024-03-29",

@@ -79,8 +79,8 @@ async function load(){
   const r=await fetch('data/backtests.json'); const d=await r.json(); runs=d.backtests;
   const symbols=[...new Set(runs.map(x=>x.symbol).filter(Boolean))].sort();
   const statuses=[...new Set(runs.map(x=>x.status).filter(Boolean))].sort();
-  for(const s of symbols) symbol.insertAdjacentHTML('beforeend',`<option>${s}</option>`);
-  for(const s of statuses) status.insertAdjacentHTML('beforeend',`<option>${s}</option>`);
+  for(const s of symbols) document.getElementById('symbol').insertAdjacentHTML('beforeend',`<option>${s}</option>`);
+  for(const s of statuses) document.getElementById('status').insertAdjacentHTML('beforeend',`<option>${s}</option>`);
   render();
 }
 function render(){
@@ -90,9 +90,9 @@ function render(){
   const key={return:x=>x.metrics.total_return_pct,sharpe:x=>x.metrics.sharpe,drawdown:x=>x.metrics.max_drawdown_pct}[sort];
   if(key) list=[...list].sort((a,b)=>(key(b)??-Infinity)-(key(a)??-Infinity));
   const verified=runs.filter(x=>x.status.startsWith('verified')).length;
-  stats.innerHTML=[[runs.length,'runs in database'],[verified,'verified results'],[runs.filter(x=>x.status==='running').length,'running now'],[new Set(runs.map(x=>x.symbol)).size,'symbols']]
+  document.getElementById('stats').innerHTML=[[runs.length,'runs in database'],[verified,'verified results'],[runs.filter(x=>x.status==='running').length,'running now'],[new Set(runs.map(x=>x.symbol)).size,'symbols']]
     .map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
-  grid.innerHTML=list.map(x=>`<article class="card">
+  document.getElementById('grid').innerHTML=list.map(x=>`<article class="card">
     <span class="badge ${x.status}">${x.status.replaceAll('_',' ')}</span> <span class="badge">${x.symbol||'—'}</span>
     <h2>${x.name}</h2>
     <div class="meta">${x.strategy||''}<br>${x.engine||''} · ${x.start||'?'} → ${x.end||'?'}${x.resolution?' · '+x.resolution:''} · benchmark ${x.benchmark||'—'}</div>
@@ -112,20 +112,20 @@ function render(){
     ${x.code?`<p><a href="${x.code}">Strategy code</a></p>`:''}
     ${x.project_url?`<p><a href="${x.project_url}">Project</a></p>`:''}</details>
   </article>`).join('');
-  empty.hidden=list.length>0;
+  document.getElementById('empty').hidden=list.length>0;
 }
 for(const id of ['q','symbol','status','sort']) document.getElementById(id).addEventListener('input',render);
-add.addEventListener('submit',e=>{
-  e.preventDefault(); const f=new FormData(add), num=k=>f.get(k)===''?null:Number(f.get(k));
+document.getElementById('add').addEventListener('submit',e=>{
+  e.preventDefault(); const f=new FormData(document.getElementById('add')), num=k=>f.get(k)===''?null:Number(f.get(k));
   const rec={id:'run-'+Date.now(),name:f.get('name'),engine:'QuantConnect LEAN (cloud)',strategy:f.get('strategy'),
     symbol:f.get('symbol').toUpperCase(),benchmark:'SPY',status:f.get('status'),start:f.get('start')||null,end:f.get('end')||null,
     resolution:'daily',initial_cash:100000,parameters:{},
     metrics:{total_return_pct:num('total_return_pct'),cagr_pct:null,max_drawdown_pct:num('max_drawdown_pct'),sharpe:num('sharpe'),sortino:null,final_equity:null,fees:null},
     fills:{entries:null,exits:null,orders:num('orders')},run_id:null,project_url:null,code:null,notes:''};
-  out.textContent=JSON.stringify(rec,null,2)+','; copy.hidden=false;
+  document.getElementById('out').textContent=JSON.stringify(rec,null,2)+','; document.getElementById('copy').hidden=false;
 });
-copy.addEventListener('click',()=>navigator.clipboard.writeText(out.textContent));
-load().catch(e=>{grid.innerHTML='<p>Could not load data/backtests.json — serve this folder over HTTP, not file://.</p>';});
+document.getElementById('copy').addEventListener('click',()=>navigator.clipboard.writeText(document.getElementById('out').textContent));
+load().catch(e=>{document.getElementById('grid').innerHTML='<p>Could not load data/backtests.json.</p>';});
 </script>
 </body>
 </html>

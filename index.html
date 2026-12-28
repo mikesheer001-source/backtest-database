@@ -92,7 +92,10 @@ form.add label{display:grid;gap:.3rem;color:var(--muted);font-weight:600}
 
 .tablewrap tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
 .tablewrap th button{background:none;color:var(--text);border:0;padding:.2rem;font:inherit;font-weight:700;cursor:pointer}
-.tablewrap td,.tablewrap th{white-space:nowrap}
+.tablewrap td,.tablewrap th{white-space:nowrap;vertical-align:middle}
+.tablewrap tbody td,.tablewrap tbody th{padding-top:1.1rem;padding-bottom:1.1rem}
+.tablewrap .spark{display:block;width:260px;height:110px;min-height:110px;background:#0d141f;border:1px solid var(--line);border-radius:10px}
+.tablewrap .nocurve-cell{color:var(--muted);white-space:normal;max-width:240px}
 .tablewrap th[scope="row"]{white-space:normal;min-width:16rem}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap}
@@ -718,6 +721,27 @@ async function loadCode() {
 }
 
 
+
+function sparklineHtml(run) {
+  var pts = cleanSeries(curves[run.id]);
+  if (!pts) return '<span class="nocurve-cell">No equity curve saved</span>';
+  var ds = downsample(pts, 220), W = 240, H = 96, pad = 6;
+  var vals = ds.map(function (p) { return p.v; });
+  var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  if (min === max) { min *= 0.99; max *= 1.01; }
+  function X(i) { return pad + (ds.length <= 1 ? 0 : i / (ds.length - 1) * (W - 2 * pad)); }
+  function Y(v) { return pad + (1 - (v - min) / (max - min)) * (H - 2 * pad); }
+  var line = ds.map(function (p, i) { return (i === 0 ? "M" : "L") + X(i).toFixed(1) + "," + Y(p.v).toFixed(1); }).join(" ");
+  var peak = -Infinity, peakPts = [];
+  ds.forEach(function (p, i) { if (p.v > peak) peak = p.v; peakPts.push(X(i).toFixed(1) + "," + Y(peak).toFixed(1)); });
+  var label = "Equity curve for " + run.name + ": starts " + money(ds[0].v) + ", ends " + money(ds[ds.length - 1].v) + ", peak " + money(max) + ", low " + money(min) + ".";
+  return '<svg class="spark" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(label) + '" xmlns="http://www.w3.org/2000/svg"><title>' + esc(label) + "</title>" +
+    '<line x1="' + pad + '" y1="' + Y(ds[0].v).toFixed(1) + '" x2="' + (W - pad) + '" y2="' + Y(ds[0].v).toFixed(1) + '" stroke="#b7c6da" stroke-width="1" stroke-dasharray="4 5"/>' +
+    '<path d="' + line + " L" + X(ds.length - 1).toFixed(1) + "," + (H - pad) + " L" + X(0).toFixed(1) + "," + (H - pad) + ' Z" fill="#ffb454" fill-opacity="0.16" stroke="none"/>' +
+    '<polygon points="' + ds.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p.v).toFixed(1); }).join(" ") + " " + peakPts.slice().reverse().join(" ") + '" fill="#ff8a8a" fill-opacity="0.25" stroke="none"/>' +
+    '<path d="' + line + '" fill="none" stroke="#ffb454" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+}
+
 /* ---------- table view (Team A renderer, Team B columns) ---------- */
 var tableSort = { id: null, dir: 1, stage: 0 };
 function tableHtml(list) {
@@ -773,6 +797,8 @@ function wireTableSort() {
 var TABLE_COLUMNS = [
   { id:"name",    label:"Run",            locked:true,
     value:function(r){ return esc(r.name); } },
+  { id:"curve",   label:"Equity curve",
+    value:function(r){ return sparklineHtml(r); } },
   { id:"symbol",  label:"Symbol",
     value:function(r){ return esc(r.symbol || "—"); } },
   { id:"status",  label:"Status",
@@ -840,7 +866,10 @@ function loadViewState() {
         return known[id] && !seen[id] && (seen[id] = true);
       });
       TABLE_COLUMNS.forEach(function(c){           /* append columns added since save */
-        if (!seen[c.id]) s.order.push(c.id);
+        if (!seen[c.id]) {
+          if (c.id === "curve") s.order.splice(1, 0, c.id); /* curve sits by the name */
+          else s.order.push(c.id);
+        }
       });
     }
     if (Array.isArray(p.hidden)) {

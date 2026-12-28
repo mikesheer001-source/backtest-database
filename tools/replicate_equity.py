@@ -48,6 +48,16 @@ VARIANTS = [
     ("qc-uvxy-rsi2-entry5-tp20-2026-12-28", "UVXY",  5, 20,  82.713,  82,  74),
     ("qc-svxy-rsi2-entry5-tp20-2026-12-28", "SVXY",  5, 20, -20.126,  42,  42),
     ("qc-spy-rsi2-entry5-tp20-2026-12-28",  "SPY",   5, 20,  40.716,  40,  40),
+    # Round 2 (2026-12-28): entry / stop / take-profit / RSI-period / exit sweep
+    # 8th element = overrides {stop_loss_pct, rsi_period, exit_rsi}
+    ("qc-vxx-rsi2-entry3-tp20-2026-12-28",  "VXX",   3, 20,   0.521,  51,  50, {}),
+    ("qc-vxx-rsi2-entry7-tp20-2026-12-28",  "VXX",   7, 20,   6.310,  98,  97, {}),
+    ("qc-vxx-rsi2-entry5-tp20-stop5-2026-12-28",  "VXX", 5, 20, 60.969, 84, 83, {"stop_loss_pct": 5}),
+    ("qc-vxx-rsi2-entry5-tp20-stop15-2026-12-28", "VXX", 5, 20, 55.499, 71, 70, {"stop_loss_pct": 15}),
+    ("qc-vxx-rsi2-entry5-tp15-2026-12-28",  "VXX",   5, 15,  56.499,  72,  71, {}),
+    ("qc-vxx-rsi2-entry5-tp30-2026-12-28",  "VXX",   5, 30,  56.499,  72,  71, {}),
+    ("qc-vxx-rsi3-entry5-tp20-2026-12-28",  "VXX",   5, 20,  -1.620,  20,  19, {"rsi_period": 3}),
+    ("qc-vxx-rsi2-entry5-tp20-exit60-2026-12-28", "VXX", 5, 20, 62.249, 74, 73, {"exit_rsi": 60}),
 ]
 
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".price_cache.json")
@@ -126,7 +136,7 @@ def fee(shares):
     return max(1.0, 0.005 * shares)
 
 
-def run_variant(bars, entry_rsi, take_profit, fill="next_open"):
+def run_variant(bars, entry_rsi, take_profit, fill="next_open", stop_loss=STOP_LOSS, rsi_period=RSI_PERIOD, exit_rsi=EXIT_RSI):
     """Mirror on_data: signal on completed daily bar; entry_price for the
     PnL checks is the signal bar's close (as in the LEAN code), even though
     the fill happens later. Exit priority: take-profit, stop, RSI, max-hold
@@ -135,11 +145,11 @@ def run_variant(bars, entry_rsi, take_profit, fill="next_open"):
     dates = [dt.date.fromisoformat(b[0]) for b in bars]
     opens = [b[1] for b in bars]
     closes = [b[2] for b in bars]
-    rsi = wilder_rsi(closes)
+    rsi = wilder_rsi(closes, rsi_period)
     # LEAN: warm-up of WARM_UP_BARS daily bars before the start date; trading
     # begins on/after START once warmed up.
     start_idx = next(i for i, d in enumerate(dates) if d >= START)
-    first_trade_idx = max(start_idx, WARM_UP_BARS)
+    first_trade_idx = max(start_idx, max(30, rsi_period * 5))
 
     cash, shares = CASH0, 0
     entry_price = entry_date = None
@@ -180,9 +190,9 @@ def run_variant(bars, entry_rsi, take_profit, fill="next_open"):
                 reason = None
                 if pnl >= take_profit:
                     reason = "take_profit"
-                elif pnl <= -STOP_LOSS:
+                elif pnl <= -stop_loss:
                     reason = "stop_loss"
-                elif rsi_value > EXIT_RSI:
+                elif rsi_value > exit_rsi:
                     reason = "exit_rsi"
                 elif held >= MAX_HOLD_DAYS:
                     reason = "max_hold"
@@ -225,8 +235,13 @@ def main():
 
     curves = {}
     print(f"\n{'variant':38} {'QC %':>9} {'replica %':>10} {'gap pp':>8}  trades (rep vs QC)")
-    for vid, sym, entry, tp, qc_ret, qc_in, qc_out in VARIANTS:
-        res = run_variant(prices[sym], entry, tp / 100.0, fill=args.fill)
+    for variant in VARIANTS:
+        vid, sym, entry, tp, qc_ret, qc_in, qc_out = variant[:7]
+        ov = variant[7] if len(variant) > 7 else {}
+        res = run_variant(prices[sym], entry, tp / 100.0, fill=args.fill,
+                          stop_loss=ov.get("stop_loss_pct", 10) / 100.0,
+                          rsi_period=ov.get("rsi_period", RSI_PERIOD),
+                          exit_rsi=ov.get("exit_rsi", EXIT_RSI))
         curves[vid] = {
             "dates": res["dates"],
             "equity": res["equity"],

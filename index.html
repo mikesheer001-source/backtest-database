@@ -105,10 +105,34 @@ form.add label{display:grid;gap:.3rem;color:var(--muted);font-weight:600}
     <label>Sort by
       <select id="sortBy">
         <option value="new">Newest first</option>
-        <option value="return">Total return (best first)</option>
-        <option value="sharpe">Sharpe (best first)</option>
-        <option value="drawdown">Max drawdown (least bad first)</option>
-        <option value="profit_factor">Profit factor (best first)</option>
+        <option value="total_return_pct">Total return</option>
+        <option value="cagr_pct">CAGR</option>
+        <option value="sharpe">Sharpe</option>
+        <option value="sortino">Sortino</option>
+        <option value="profit_factor">Profit factor</option>
+        <option value="win_rate_pct">Win rate</option>
+        <option value="expectancy">Expectancy</option>
+        <option value="avg_win_pct">Average win</option>
+        <option value="avg_loss_pct">Average loss</option>
+        <option value="profit_loss_ratio">Profit/loss ratio</option>
+        <option value="alpha">Alpha</option>
+        <option value="beta">Beta</option>
+        <option value="information_ratio">Information ratio</option>
+        <option value="psr_pct">Probabilistic Sharpe (PSR)</option>
+        <option value="max_drawdown_pct">Max drawdown (least bad first)</option>
+        <option value="final_equity">Final equity</option>
+        <option value="fees">Fees</option>
+        <option value="orders">Orders / trades</option>
+        <option value="start">Start date</option>
+        <option value="end">End date</option>
+        <option value="symbol">Symbol</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+    <label>Order
+      <select id="sortDir">
+        <option value="desc">High to low</option>
+        <option value="asc">Low to high</option>
       </select>
     </label>
     <label class="checkline">
@@ -118,6 +142,7 @@ form.add label{display:grid;gap:.3rem;color:var(--muted);font-weight:600}
 
   <h2 id="runsHeading" tabindex="-1">Runs</h2>
   <p class="sub" id="compareHint">Tick “Compare” on up to 4 runs to overlay their equity curves below.</p>
+  <p class="sub" id="sortStatus" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
   <p id="emptyMsg" hidden>No runs match that filter.</p>
   <p id="loadError" class="notice" hidden></p>
@@ -496,39 +521,49 @@ function renderStats() {
   }).join("");
 }
 
+function sortValue(run, sort) {
+  var m = metricsOf(run), f = fillsOf(run);
+  if (sort === "orders") return num(f.orders);
+  if (sort === "max_drawdown_pct") {
+    var dd = num(m.max_drawdown_pct);
+    return dd === null ? null : -Math.abs(dd); /* high-to-low = least bad first */
+  }
+  if (sort === "start" || sort === "end") return run[sort] || null;
+  if (sort === "symbol" || sort === "name") return run[sort] || null;
+  return num(m[sort]);
+}
+
 function render() {
   var q = el("searchBox").value.toLowerCase();
   var sym = el("filterSymbol").value, st = el("filterStatus").value, sort = el("sortBy").value;
+  var dir = el("sortDir").value === "asc" ? 1 : -1;
   var list = runs.filter(function (r) {
     return (!sym || r.symbol === sym) && (!st || r.status === st) &&
       (!q || JSON.stringify(r).toLowerCase().indexOf(q) !== -1);
   });
-  var keyFn = {
-    "return": function (r) { return num(metricsOf(r).total_return_pct); },
-    sharpe: function (r) { return num(metricsOf(r).sharpe); },
-    profit_factor: function (r) { return num(metricsOf(r).profit_factor); }
-  }[sort];
-  if (keyFn) {
-    list = list.slice().sort(function (a, b) {
-      var ka = keyFn(a), kb = keyFn(b);
-      if (ka === null && kb === null) return 0;
-      if (ka === null) return 1;
-      if (kb === null) return -1;
-      return kb - ka;
-    });
-  } else if (sort === "drawdown") {
-    list = list.slice().sort(function (a, b) {
-      var ka = num(metricsOf(a).max_drawdown_pct), kb = num(metricsOf(b).max_drawdown_pct);
-      if (ka === null && kb === null) return 0;
-      if (ka === null) return 1;
-      if (kb === null) return -1;
-      return ka - kb; /* least bad first */
-    });
-  } else { /* newest: latest end date first, file order as tiebreak */
+  if (sort === "new") {
     list = list.slice().sort(function (a, b) {
       return String(b.end || "").localeCompare(String(a.end || ""));
     });
+  } else {
+    list = list.slice().sort(function (a, b) {
+      var ka = sortValue(a, sort), kb = sortValue(b, sort);
+      if (ka === null && kb === null) return 0;
+      if (ka === null) return 1;   /* missing metrics always last */
+      if (kb === null) return -1;
+      if (typeof ka === "string" || typeof kb === "string")
+        return dir * String(ka).localeCompare(String(kb));
+      return dir * (ka - kb);
+    });
   }
+  var sortLabel = el("sortBy").selectedOptions[0].textContent;
+  el("sortStatus").textContent = list.length + " run(s) shown, sorted by " + sortLabel +
+    (sort === "new" ? "." : dir === 1 ? ", low to high." : ", high to low.") +
+    " Runs missing that metric go last.";
+  try {
+    localStorage.setItem("backtestSort", sort);
+    localStorage.setItem("backtestSortDir", el("sortDir").value);
+  } catch (e) {}
   el("grid").innerHTML = list.map(cardHtml).join("");
   el("emptyMsg").hidden = list.length > 0;
   var toggles = el("grid").querySelectorAll(".compareToggle");
@@ -676,7 +711,14 @@ async function loadCode() {
 }
 
 /* ---------- wiring ---------- */
-["searchBox", "filterSymbol", "filterStatus", "sortBy", "showDrawdown"].forEach(function (id) {
+try {
+  var savedSort = localStorage.getItem("backtestSort");
+  var savedDir = localStorage.getItem("backtestSortDir");
+  if (savedSort && el("sortBy").querySelector('option[value="' + savedSort + '"]'))
+    el("sortBy").value = savedSort;
+  if (savedDir === "asc" || savedDir === "desc") el("sortDir").value = savedDir;
+} catch (e) {}
+["searchBox", "filterSymbol", "filterStatus", "sortBy", "sortDir", "showDrawdown"].forEach(function (id) {
   el(id).addEventListener("input", render);
   el(id).addEventListener("change", render);
 });

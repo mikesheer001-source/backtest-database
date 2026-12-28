@@ -74,6 +74,8 @@ VARIANTS = [
     ("qc-uvxy-entry5-exit60-stop3-r4", "UVXY", 5, 20, 57.807, 111, 104, {"stop_loss_pct": 3, "exit_rsi": 60}),
     ("qc-vxx-entry4-exit60-stop3-r4", "VXX", 4, 20, 71.798, 79, 78, {"stop_loss_pct": 3, "exit_rsi": 60}),
     ("qc-vxx-entry6-exit60-stop3-r4", "VXX", 6, 20, 35.101, 107, 106, {"stop_loss_pct": 3, "exit_rsi": 60}),
+    ("qc-vxx-exit62-stop3-r5", "VXX", 5, 20, 149.459, 96, 95, {"stop_loss_pct": 3, "exit_rsi": 62}),
+    ("qc-vxx-exit68-stop3-r5", "VXX", 5, 20, 147.067, 95, 94, {"stop_loss_pct": 3, "exit_rsi": 68}),
 ]
 
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".price_cache.json")

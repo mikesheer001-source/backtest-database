@@ -66,6 +66,14 @@ VARIANTS = [
     ("qc-vxx-rsi2-entry5-exit60-maxhold5-2026-12-28", "VXX", 5, 20, 59.803, 87, 86, {"exit_rsi": 60, "max_hold_days": 5}),
     ("qc-vixy-rsi2-entry5-exit60-stop5-2026-12-28", "VIXY", 5, 20, 44.931, 91, 90, {"stop_loss_pct": 5, "exit_rsi": 60}),
     ("qc-uvxy-rsi2-entry5-exit60-stop5-2026-12-28", "UVXY", 5, 20, 60.602, 99, 91, {"stop_loss_pct": 5, "exit_rsi": 60}),
+    ("qc-vxx-entry5-exit60-stop2-r4", "VXX", 5, 20, 115.841, 104, 104, {"stop_loss_pct": 2, "exit_rsi": 60}),
+    ("qc-vxx-entry5-exit60-stop4-r4", "VXX", 5, 20, 61.754, 90, 89, {"stop_loss_pct": 4, "exit_rsi": 60}),
+    ("qc-vxx-entry5-exit65-stop3-r4", "VXX", 5, 20, 189.505, 96, 95, {"stop_loss_pct": 3, "exit_rsi": 65}),
+    ("qc-vxx-entry5-exit60-stop3-max5-r4", "VXX", 5, 20, 126.818, 99, 98, {"stop_loss_pct": 3, "exit_rsi": 60, "max_hold_days": 5}),
+    ("qc-vixy-entry5-exit60-stop3-r4", "VIXY", 5, 20, 105.926, 99, 98, {"stop_loss_pct": 3, "exit_rsi": 60}),
+    ("qc-uvxy-entry5-exit60-stop3-r4", "UVXY", 5, 20, 57.807, 111, 104, {"stop_loss_pct": 3, "exit_rsi": 60}),
+    ("qc-vxx-entry4-exit60-stop3-r4", "VXX", 4, 20, 71.798, 79, 78, {"stop_loss_pct": 3, "exit_rsi": 60}),
+    ("qc-vxx-entry6-exit60-stop3-r4", "VXX", 6, 20, 35.101, 107, 106, {"stop_loss_pct": 3, "exit_rsi": 60}),
 ]
 
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".price_cache.json")

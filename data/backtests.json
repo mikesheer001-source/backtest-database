@@ -41,6 +41,86 @@
       "symbol": "VXX"
     },
     {
+      "id": "qc-svxy-rsi2-entry5-tp20-2026-12-28",
+      "name": "SVXY RSI(2) entry 5, take-profit 20% (sweep variant 8, inverse contrast)",
+      "engine": "QuantConnect LEAN (cloud)",
+      "strategy": "RSI mean reversion, long only",
+      "symbol": "SVXY",
+      "benchmark": "SPY",
+      "status": "verified_full_window",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "parameters": {
+        "rsi_period": 2,
+        "entry_rsi_below": 5,
+        "exit_rsi_above": 70,
+        "take_profit_pct": 20,
+        "stop_loss_pct": 10,
+        "max_hold_days": 10,
+        "position_pct": 95
+      },
+      "metrics": {
+        "total_return_pct": -20.126,
+        "cagr_pct": -3.157,
+        "max_drawdown_pct": 53.9,
+        "sharpe": -0.271,
+        "sortino": -0.08,
+        "final_equity": 79874.0,
+        "fees": 1045.31
+      },
+      "fills": {
+        "entries": 42,
+        "exits": 42,
+        "orders": 84
+      },
+      "run_id": "Virtual Red Wolf (64e94ef01a3129f9f69a1e9b185d0862)",
+      "project_url": "https://www.quantconnect.com/project/41809244/code",
+      "code": "strategies/vxx_rsi_parameter_pilot.py",
+      "notes": "Inverse-vol contrast at identical settings: -20.126% vs long-vol VXX/VIXY/UVXY +56.5%/+75.3%/+82.7%. Highest win rate (69%) but avg win +3.27% vs avg loss -8.12%. Fewer trades (RSI<5 rare on SVXY), flat at end. The rules are not symbol-agnostic \u2014 direction of vol exposure matters."
+    },
+    {
+      "id": "qc-uvxy-rsi2-entry5-tp20-2026-12-28",
+      "name": "UVXY RSI(2) entry 5, take-profit 20% (sweep variant 7)",
+      "engine": "QuantConnect LEAN (cloud)",
+      "strategy": "RSI mean reversion, long only",
+      "symbol": "UVXY",
+      "benchmark": "SPY",
+      "status": "verified_full_window",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "parameters": {
+        "rsi_period": 2,
+        "entry_rsi_below": 5,
+        "exit_rsi_above": 70,
+        "take_profit_pct": 20,
+        "stop_loss_pct": 10,
+        "max_hold_days": 10,
+        "position_pct": 95
+      },
+      "metrics": {
+        "total_return_pct": 82.713,
+        "cagr_pct": 8.986,
+        "max_drawdown_pct": 50.5,
+        "sharpe": 0.259,
+        "sortino": 0.218,
+        "final_equity": 182713.48,
+        "fees": 431.1
+      },
+      "fills": {
+        "entries": 82,
+        "exits": 74,
+        "orders": 149
+      },
+      "run_id": "Measured Brown Jackal (7e35752d3c6a96c3867778c1e39398ce)",
+      "project_url": "https://www.quantconnect.com/project/41809244/code",
+      "code": "strategies/vxx_rsi_parameter_pilot.py",
+      "notes": "Best return so far: UVXY +82.713% vs VIXY +75.252% vs VXX +56.499% at entry<5/TP20, Sharpe 0.259, win rate 58%, avg win +7.28%, avg loss -7.06% \u2014 but worst drawdown 50.5%. Caveat: early split-adjusted UVXY prices ~$91k-$107k/share meant 1-share fills and 95% sizing could not fully deploy early; entries+exits (156) exceed total orders (149) as displayed. Leveraged ETP, path-dependent."
+    },
+    {
       "id": "qc-vixy-rsi2-entry5-tp20-2026-12-28",
       "name": "VIXY RSI(2) entry 5, take-profit 20% (sweep variant 6)",
       "engine": "QuantConnect LEAN (cloud)",

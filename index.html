@@ -439,7 +439,9 @@ function cardHtml(run) {
       ariaLabel: summary,
       showDrawdown: el("showDrawdown").checked
     }) + "<figcaption>" + esc(summary) +
-      (equityNote ? " <b>Replica curve</b> — see “About the equity curves” at the top." : "") +
+      (curve && curve.source === "local-engine"
+        ? " <b>Local-engine curve</b> — actual series from the simulator that produced these metrics."
+        : equityNote ? " <b>Replica curve</b> — see “About the equity curves” at the top." : "") +
       "</figcaption></figure>");
   } else {
     h.push('<div class="nocurve">No equity curve saved for this run yet' +

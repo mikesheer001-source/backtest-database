@@ -3310,6 +3310,766 @@
       "status": "verified_pilot",
       "strategy": "EMA crossover",
       "symbol": "VXX"
+    },
+    {
+      "id": "local-vxx-short-tp50-sl25-2026-12-29",
+      "name": "VXX naked short TP50%/SL25% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 25.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 16.35,
+        "cagr_pct": 1.71,
+        "sharpe": 0.601,
+        "sortino": 0.587,
+        "max_drawdown_pct": -6.48,
+        "profit_factor": 2.26,
+        "fees": null,
+        "final_equity": 116348.53
+      },
+      "fills": {
+        "entries": 20,
+        "exits": 20,
+        "orders": 40
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 55.0%. Top-5 of 49-cell grid by Sharpe."
+    },
+    {
+      "id": "local-vxx-short-tp20-sl25-2026-12-29",
+      "name": "VXX naked short TP20%/SL25% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 20.0,
+        "stop_loss_pct": 25.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 15.01,
+        "cagr_pct": 1.58,
+        "sharpe": 0.517,
+        "sortino": 0.461,
+        "max_drawdown_pct": -8.36,
+        "profit_factor": 1.48,
+        "fees": null,
+        "final_equity": 115013.33
+      },
+      "fills": {
+        "entries": 69,
+        "exits": 69,
+        "orders": 138
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 66.7%. Top-5 of 49-cell grid by Sharpe."
+    },
+    {
+      "id": "local-vxx-short-tp25-sl25-2026-12-29",
+      "name": "VXX naked short TP25%/SL25% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 25.0,
+        "stop_loss_pct": 25.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 14.62,
+        "cagr_pct": 1.54,
+        "sharpe": 0.505,
+        "sortino": 0.457,
+        "max_drawdown_pct": -8.36,
+        "profit_factor": 1.47,
+        "fees": null,
+        "final_equity": 114619.52
+      },
+      "fills": {
+        "entries": 55,
+        "exits": 55,
+        "orders": 110
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 61.8%. Top-5 of 49-cell grid by Sharpe."
+    },
+    {
+      "id": "local-vxx-short-tp35-sl25-2026-12-29",
+      "name": "VXX naked short TP35%/SL25% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 35.0,
+        "stop_loss_pct": 25.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 14.78,
+        "cagr_pct": 1.56,
+        "sharpe": 0.505,
+        "sortino": 0.464,
+        "max_drawdown_pct": -8.11,
+        "profit_factor": 1.71,
+        "fees": null,
+        "final_equity": 114775.91
+      },
+      "fills": {
+        "entries": 32,
+        "exits": 32,
+        "orders": 64
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 59.4%. Top-5 of 49-cell grid by Sharpe."
+    },
+    {
+      "id": "local-vxx-short-tp25-sl50-2026-12-29",
+      "name": "VXX naked short TP25%/SL50% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 25.0,
+        "stop_loss_pct": 50.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 13.42,
+        "cagr_pct": 1.42,
+        "sharpe": 0.427,
+        "sortino": 0.367,
+        "max_drawdown_pct": -11.67,
+        "profit_factor": 1.57,
+        "fees": null,
+        "final_equity": 113420.21
+      },
+      "fills": {
+        "entries": 37,
+        "exits": 37,
+        "orders": 74
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 78.4%. Top-5 of 49-cell grid by Sharpe."
+    },
+    {
+      "id": "local-vxx-short-tp50-sl50-2026-12-29",
+      "name": "VXX naked short TP50%/SL50% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 50.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 8.5,
+        "cagr_pct": 0.92,
+        "sharpe": 0.305,
+        "sortino": 0.276,
+        "max_drawdown_pct": -9.35,
+        "profit_factor": 1.43,
+        "fees": null,
+        "final_equity": 108495.08
+      },
+      "fills": {
+        "entries": 18,
+        "exits": 18,
+        "orders": 36
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 61.1%. QuantConnect comparison cell (TP50)."
+    },
+    {
+      "id": "local-vxx-short-tp50-sl100-2026-12-29",
+      "name": "VXX naked short TP50%/SL100% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 100.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 1.55,
+        "cagr_pct": 0.17,
+        "sharpe": 0.067,
+        "sortino": 0.054,
+        "max_drawdown_pct": -9.46,
+        "profit_factor": 1.12,
+        "fees": null,
+        "final_equity": 101549.07
+      },
+      "fills": {
+        "entries": 14,
+        "exits": 14,
+        "orders": 28
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 71.4%. QuantConnect comparison cell (TP50)."
+    },
+    {
+      "id": "local-vxx-short-tp50-sl200-2026-12-29",
+      "name": "VXX naked short TP50%/SL200% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 200.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 9.2,
+        "cagr_pct": 0.99,
+        "sharpe": 0.254,
+        "sortino": 0.23,
+        "max_drawdown_pct": -13.45,
+        "profit_factor": 1.94,
+        "fees": null,
+        "final_equity": 109196.04
+      },
+      "fills": {
+        "entries": 9,
+        "exits": 9,
+        "orders": 18
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 88.9%. QuantConnect comparison cell (TP50)."
+    },
+    {
+      "id": "local-vxx-short-tp50-sl300-2026-12-29",
+      "name": "VXX naked short TP50%/SL300% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 300.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 3.11,
+        "cagr_pct": 0.34,
+        "sharpe": 0.097,
+        "sortino": 0.08,
+        "max_drawdown_pct": -16.41,
+        "profit_factor": 1.23,
+        "fees": null,
+        "final_equity": 103114.4
+      },
+      "fills": {
+        "entries": 9,
+        "exits": 9,
+        "orders": 18
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 88.9%. QuantConnect comparison cell (TP50)."
+    },
+    {
+      "id": "local-vixy-short-tp50-sl25-2026-12-29",
+      "name": "VIXY naked short TP50%/SL25% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VIXY",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2011-01-04",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 25.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 32.31,
+        "cagr_pct": 1.77,
+        "sharpe": 0.657,
+        "sortino": 0.622,
+        "max_drawdown_pct": -7.06,
+        "profit_factor": 2.39,
+        "fees": null,
+        "final_equity": 132312.1
+      },
+      "fills": {
+        "entries": 34,
+        "exits": 34,
+        "orders": 68
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 58.8%. Top-5 of 49-cell VIXY grid by Sharpe; 2011 start covers pre-2018 regime VXX cannot."
+    },
+    {
+      "id": "local-vixy-short-tp35-sl75-2026-12-29",
+      "name": "VIXY naked short TP35%/SL75% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VIXY",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2011-01-04",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 35.0,
+        "stop_loss_pct": 75.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 37.32,
+        "cagr_pct": 2.0,
+        "sharpe": 0.632,
+        "sortino": 0.581,
+        "max_drawdown_pct": -8.67,
+        "profit_factor": 3.94,
+        "fees": null,
+        "final_equity": 137319.02
+      },
+      "fills": {
+        "entries": 28,
+        "exits": 28,
+        "orders": 56
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 89.3%. Top-5 of 49-cell VIXY grid by Sharpe; 2011 start covers pre-2018 regime VXX cannot."
+    },
+    {
+      "id": "local-vixy-short-tp50-sl75-2026-12-29",
+      "name": "VIXY naked short TP50%/SL75% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VIXY",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2011-01-04",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 75.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 33.59,
+        "cagr_pct": 1.83,
+        "sharpe": 0.601,
+        "sortino": 0.543,
+        "max_drawdown_pct": -8.67,
+        "profit_factor": 3.11,
+        "fees": null,
+        "final_equity": 133594.6
+      },
+      "fills": {
+        "entries": 21,
+        "exits": 21,
+        "orders": 42
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 85.7%. Top-5 of 49-cell VIXY grid by Sharpe; 2011 start covers pre-2018 regime VXX cannot."
+    },
+    {
+      "id": "local-vixy-short-tp50-sl50-2026-12-29",
+      "name": "VIXY naked short TP50%/SL50% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VIXY",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2011-01-04",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 50.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 29.0,
+        "cagr_pct": 1.61,
+        "sharpe": 0.584,
+        "sortino": 0.548,
+        "max_drawdown_pct": -8.83,
+        "profit_factor": 2.12,
+        "fees": null,
+        "final_equity": 129000.59
+      },
+      "fills": {
+        "entries": 29,
+        "exits": 29,
+        "orders": 58
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 69.0%. Top-5 of 49-cell VIXY grid by Sharpe; 2011 start covers pre-2018 regime VXX cannot."
+    },
+    {
+      "id": "local-vixy-short-tp50-sl150-2026-12-29",
+      "name": "VIXY naked short TP50%/SL150% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VIXY",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2011-01-04",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 150.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 35.72,
+        "cagr_pct": 1.93,
+        "sharpe": 0.577,
+        "sortino": 0.533,
+        "max_drawdown_pct": -11.69,
+        "profit_factor": 4.91,
+        "fees": null,
+        "final_equity": 135722.41
+      },
+      "fills": {
+        "entries": 17,
+        "exits": 17,
+        "orders": 34
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 94.1%. Top-5 of 49-cell VIXY grid by Sharpe; 2011 start covers pre-2018 regime VXX cannot."
+    },
+    {
+      "id": "local-vixy-short-tp50-sl100-2026-12-29",
+      "name": "VIXY naked short TP50%/SL100% \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VIXY",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2011-01-04",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 100.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 28.34,
+        "cagr_pct": 1.57,
+        "sharpe": 0.503,
+        "sortino": 0.437,
+        "max_drawdown_pct": -12.26,
+        "profit_factor": 2.44,
+        "fees": null,
+        "final_equity": 128344.18
+      },
+      "fills": {
+        "entries": 21,
+        "exits": 21,
+        "orders": 42
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 85.7%. TP50/SL100 on VIXY 2011+."
+    },
+    {
+      "id": "local-vxx-short-tp50-sl25-2018-2021-2026-12-29",
+      "name": "VXX naked short TP50%/SL25% (2018-2021) \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_pilot",
+      "start": "2018-01-25",
+      "end": "2021-12-31",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 25.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 6.76,
+        "cagr_pct": 1.68,
+        "sharpe": 0.536,
+        "sortino": 0.505,
+        "max_drawdown_pct": -6.48,
+        "profit_factor": 1.82,
+        "fees": null,
+        "final_equity": 106760.18
+      },
+      "fills": {
+        "entries": 10,
+        "exits": 10,
+        "orders": 20
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 50.0%. Period split of best cell; pilot window, do not rank vs full-window runs."
+    },
+    {
+      "id": "local-vxx-short-tp50-sl25-2022-2026-2026-12-29",
+      "name": "VXX naked short TP50%/SL25% (2022-2026) \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_pilot",
+      "start": "2022-01-03",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 25.0,
+        "position_pct": 5.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 8.99,
+        "cagr_pct": 1.74,
+        "sharpe": 0.666,
+        "sortino": 0.688,
+        "max_drawdown_pct": -3.16,
+        "profit_factor": 2.18,
+        "fees": null,
+        "final_equity": 108994.62
+      },
+      "fills": {
+        "entries": 11,
+        "exits": 11,
+        "orders": 22
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 54.5%. Period split of best cell; pilot window, do not rank vs full-window runs."
+    },
+    {
+      "id": "local-vxx-short-tp50-sl25-size10-2026-12-29",
+      "name": "VXX naked short TP50%/SL25% (size10) \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 25.0,
+        "position_pct": 10.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 34.27,
+        "cagr_pct": 3.36,
+        "sharpe": 0.602,
+        "sortino": 0.588,
+        "max_drawdown_pct": -12.55,
+        "profit_factor": 2.24,
+        "fees": null,
+        "final_equity": 134272.57
+      },
+      "fills": {
+        "entries": 20,
+        "exits": 20,
+        "orders": 40
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 55.0%. Size sensitivity: 10% of equity per trade."
+    },
+    {
+      "id": "local-vxx-short-tp50-sl25-size20-2026-12-29",
+      "name": "VXX naked short TP50%/SL25% (size20) \u2014 local engine",
+      "strategy": "Volatility ETN naked short, VIX regime filter",
+      "symbol": "VXX",
+      "engine": "Local Python simulator (free stack)",
+      "status": "verified_full_window",
+      "start": "2018-01-25",
+      "end": "2026-12-28",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "benchmark": "SPY",
+      "parameters": {
+        "entry": "VIX close > 200-day SMA, short next open if flat",
+        "take_profit_pct": 50.0,
+        "stop_loss_pct": 25.0,
+        "position_pct": 20.0,
+        "borrow_pct_yr": 3.5,
+        "cost_bp_each_side": 5
+      },
+      "metrics": {
+        "total_return_pct": 74.68,
+        "cagr_pct": 6.45,
+        "sharpe": 0.605,
+        "sortino": 0.589,
+        "max_drawdown_pct": -23.59,
+        "profit_factor": 2.22,
+        "fees": null,
+        "final_equity": 174678.09
+      },
+      "fills": {
+        "entries": 20,
+        "exits": 20,
+        "orders": 40
+      },
+      "code": "strategies/vxx_naked_short_local.py",
+      "project_url": null,
+      "run_id": null,
+      "notes": "Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 55.0%. Size sensitivity: 20% of equity per trade."
     }
   ],
   "metrics_glossary": {
@@ -3327,5 +4087,5 @@
   },
   "notes": "One record per backtest run. Status: planned, running, failed, completed_no_fills, verified_pilot, verified_full_window. Metrics stay null until a completed result is verified in the source engine. Do not compare runs across different windows, capital, or cost models without noting it.",
   "schema_version": 1,
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }

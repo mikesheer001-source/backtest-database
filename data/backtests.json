@@ -19,7 +19,18 @@
         "sharpe": -0.028,
         "sortino": -0.028,
         "final_equity": 98450.75,
-        "fees": 905.23
+        "fees": 905.23,
+        "profit_factor": 1.094,
+        "profit_factor_source": "computed: win% x avg win / (loss% x avg loss); QuantConnect Overview does not report profit factor",
+        "expectancy": 0.038,
+        "win_rate_pct": 52,
+        "avg_win_pct": 5.09,
+        "avg_loss_pct": -5.04,
+        "alpha": 0.035,
+        "beta": -0.403,
+        "information_ratio": -0.345,
+        "psr_pct": 0.053,
+        "profit_loss_ratio": 1.01
       },
       "name": "VXX RSI(2) parameter pilot",
       "notes": "First pilot of the parameter sweep: entry RSI and take-profit are swept one factor at a time, then the best neighbourhood is run across VIXY, UVXY, UVIX, VIXM, VXZ, SVXY, SVIX, SVOL with SPY as control. Signal from completed daily bar. Completed 2026-12-28 in QuantConnect (LEAN 2.5.0.0.18369), warm-up from 2018-11-15. Win rate 52%, average win +5.09%, average loss -5.04%. One position still open at end (121 entries, 120 exits; holdings $93,280.28, unrealized +$687.18), so final equity includes the open position. Baseline for the sweep: roughly flat over 7 years with a 38.4% drawdown \u2014 entry/take-profit parameters need to beat this, not just be positive in a sub-period.",
@@ -39,6 +50,57 @@
       "status": "verified_full_window",
       "strategy": "RSI mean reversion, long only",
       "symbol": "VXX"
+    },
+    {
+      "id": "qc-spy-rsi2-entry5-tp20-2026-12-28",
+      "name": "SPY RSI(2) entry 5, take-profit 20% (sweep variant 9, control)",
+      "engine": "QuantConnect LEAN (cloud)",
+      "strategy": "RSI mean reversion, long only",
+      "symbol": "SPY",
+      "benchmark": "SPY",
+      "status": "verified_full_window",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "resolution": "daily",
+      "initial_cash": 100000,
+      "parameters": {
+        "rsi_period": 2,
+        "entry_rsi_below": 5,
+        "exit_rsi_above": 70,
+        "take_profit_pct": 20,
+        "stop_loss_pct": 10,
+        "max_hold_days": 10,
+        "position_pct": 95
+      },
+      "metrics": {
+        "total_return_pct": 40.716,
+        "cagr_pct": 4.997,
+        "max_drawdown_pct": 8.1,
+        "sharpe": 0.117,
+        "sortino": 0.053,
+        "final_equity": 140715.67,
+        "fees": 107.01,
+        "profit_factor": 2.626,
+        "profit_factor_source": "computed: win% x avg win / (loss% x avg loss); QuantConnect Overview does not report profit factor",
+        "expectancy": 0.464,
+        "win_rate_pct": 72,
+        "avg_win_pct": 1.94,
+        "avg_loss_pct": -1.9,
+        "alpha": -0.006,
+        "beta": 0.13,
+        "information_ratio": -0.62,
+        "psr_pct": 0.179,
+        "profit_loss_ratio": 1.02
+      },
+      "fills": {
+        "entries": 40,
+        "exits": 40,
+        "orders": 80
+      },
+      "run_id": "Alert Asparagus Horse (8b73ba9cac565dc2270bed5e20b90539)",
+      "project_url": "https://www.quantconnect.com/project/41809244/code",
+      "code": "strategies/vxx_rsi_parameter_pilot.py",
+      "notes": "Control at identical settings: +40.716% with only 8.1% drawdown, Sharpe 0.117, win rate 72%, avg win +1.94%/loss -1.90%, flat at end \u2014 but SPY buy-and-hold gained roughly +170% over the window (chart-axis estimate, not an exact statistic), so the strategy badly lagged holding SPY. TP20/stop-10 almost never bind on SPY; exits are RSI/max-hold driven."
     },
     {
       "id": "qc-svxy-rsi2-entry5-tp20-2026-12-28",
@@ -68,7 +130,18 @@
         "sharpe": -0.271,
         "sortino": -0.08,
         "final_equity": 79874.0,
-        "fees": 1045.31
+        "fees": 1045.31,
+        "profit_factor": 0.896,
+        "profit_factor_source": "computed: win% x avg win / (loss% x avg loss); QuantConnect Overview does not report profit factor",
+        "expectancy": -0.031,
+        "win_rate_pct": 69,
+        "avg_win_pct": 3.27,
+        "avg_loss_pct": -8.12,
+        "alpha": -0.011,
+        "beta": 0.246,
+        "information_ratio": -0.479,
+        "psr_pct": 0.017,
+        "profit_loss_ratio": 0.4
       },
       "fills": {
         "entries": 42,
@@ -108,7 +181,18 @@
         "sharpe": 0.259,
         "sortino": 0.218,
         "final_equity": 182713.48,
-        "fees": 431.1
+        "fees": 431.1,
+        "profit_factor": 1.424,
+        "profit_factor_source": "computed: win% x avg win / (loss% x avg loss); QuantConnect Overview does not report profit factor",
+        "expectancy": 0.187,
+        "win_rate_pct": 58,
+        "avg_win_pct": 7.28,
+        "avg_loss_pct": -7.06,
+        "alpha": 0.07,
+        "beta": -0.255,
+        "information_ratio": -0.199,
+        "psr_pct": 0.489,
+        "profit_loss_ratio": 1.03
       },
       "fills": {
         "entries": 82,
@@ -148,7 +232,18 @@
         "sharpe": 0.249,
         "sortino": 0.217,
         "final_equity": 175252.14,
-        "fees": 951.12
+        "fees": 951.12,
+        "profit_factor": 1.487,
+        "profit_factor_source": "computed: win% x avg win / (loss% x avg loss); QuantConnect Overview does not report profit factor",
+        "expectancy": 0.206,
+        "win_rate_pct": 55,
+        "avg_win_pct": 5.89,
+        "avg_loss_pct": -4.84,
+        "alpha": 0.064,
+        "beta": -0.219,
+        "information_ratio": -0.217,
+        "psr_pct": 0.474,
+        "profit_loss_ratio": 1.22
       },
       "fills": {
         "entries": 76,
@@ -188,7 +283,18 @@
         "sharpe": 0.182,
         "sortino": 0.159,
         "final_equity": 156499.12,
-        "fees": 781.87
+        "fees": 781.87,
+        "profit_factor": 1.395,
+        "profit_factor_source": "computed: win% x avg win / (loss% x avg loss); QuantConnect Overview does not report profit factor",
+        "expectancy": 0.192,
+        "win_rate_pct": 52,
+        "avg_win_pct": 6.17,
+        "avg_loss_pct": -4.79,
+        "alpha": 0.051,
+        "beta": -0.196,
+        "information_ratio": -0.274,
+        "psr_pct": 0.361,
+        "profit_loss_ratio": 1.29
       },
       "fills": {
         "entries": 72,
@@ -228,7 +334,18 @@
         "sharpe": 0.03,
         "sortino": 0.025,
         "final_equity": 123136.25,
-        "fees": 625.74
+        "fees": 625.74,
+        "profit_factor": 1.226,
+        "profit_factor_source": "computed: win% x avg win / (loss% x avg loss); QuantConnect Overview does not report profit factor",
+        "expectancy": 0.082,
+        "win_rate_pct": 52,
+        "avg_win_pct": 5.42,
+        "avg_loss_pct": -4.79,
+        "alpha": 0.037,
+        "beta": -0.196,
+        "information_ratio": -0.323,
+        "psr_pct": 0.148,
+        "profit_loss_ratio": 1.13
       },
       "fills": {
         "entries": 72,
@@ -268,7 +385,18 @@
         "sharpe": 0.107,
         "sortino": 0.092,
         "final_equity": 138668.13,
-        "fees": 698.32
+        "fees": 698.32,
+        "profit_factor": 1.305,
+        "profit_factor_source": "computed: win% x avg win / (loss% x avg loss); QuantConnect Overview does not report profit factor",
+        "expectancy": 0.138,
+        "win_rate_pct": 52,
+        "avg_win_pct": 5.77,
+        "avg_loss_pct": -4.79,
+        "alpha": 0.043,
+        "beta": -0.196,
+        "information_ratio": -0.318,
+        "psr_pct": 0.273,
+        "profit_loss_ratio": 1.2
       },
       "fills": {
         "entries": 72,
@@ -308,7 +436,18 @@
         "sharpe": -0.515,
         "sortino": -0.546,
         "final_equity": 25468.71,
-        "fees": 504.13
+        "fees": 504.13,
+        "profit_factor": 0.743,
+        "profit_factor_source": "computed: win% x avg win / (loss% x avg loss); QuantConnect Overview does not report profit factor",
+        "expectancy": -0.195,
+        "win_rate_pct": 46,
+        "avg_win_pct": 4.64,
+        "avg_loss_pct": -5.32,
+        "alpha": -0.112,
+        "beta": -0.395,
+        "information_ratio": -0.578,
+        "psr_pct": 0.0,
+        "profit_loss_ratio": 0.87
       },
       "fills": {
         "entries": 145,
@@ -339,7 +478,8 @@
         "max_drawdown_pct": null,
         "sharpe": null,
         "sortino": null,
-        "total_return_pct": 2.59
+        "total_return_pct": 2.59,
+        "profit_factor": null
       },
       "name": "SPY covered call + cash-secured put (#15)",
       "notes": "2 combined call fills, 9 combined put fills. 2.59% is the strategy's own return, not excess over buy-and-hold; SPY was +10.39% in calendar Q1 2024 per the tracker, so this trailed by about 7.8 points. PSR 44.24%, flagged likely overfitting (21 parameters). Not yet logged in the Buy-and-Hold Options Research Tracker.",
@@ -371,7 +511,8 @@
         "max_drawdown_pct": null,
         "sharpe": null,
         "sortino": null,
-        "total_return_pct": 9.41
+        "total_return_pct": 9.41,
+        "profit_factor": null
       },
       "name": "SPY options pilot: repurchase",
       "notes": "Q1 2024 pilot from the Buy-and-Hold Options Research Tracker; SPY control +10.39% same quarter.",
@@ -403,7 +544,8 @@
         "max_drawdown_pct": null,
         "sharpe": null,
         "sortino": null,
-        "total_return_pct": 9.61
+        "total_return_pct": 9.61,
+        "profit_factor": null
       },
       "name": "SPY options pilot: 30-delta sweep",
       "notes": "Q1 2024 pilot; SPY control +10.39% same quarter.",
@@ -437,7 +579,8 @@
         "max_drawdown_pct": null,
         "sharpe": null,
         "sortino": null,
-        "total_return_pct": 10.04
+        "total_return_pct": 10.04,
+        "profit_factor": null
       },
       "name": "SPY options pilot: entry filters",
       "notes": "Q1 2024 pilot; SPY control +10.39% same quarter.",
@@ -469,7 +612,8 @@
         "max_drawdown_pct": null,
         "sharpe": null,
         "sortino": null,
-        "total_return_pct": 10.51
+        "total_return_pct": 10.51,
+        "profit_factor": null
       },
       "name": "SPY options pilot: exits and rolls",
       "notes": "Only Q1 2024 pilot above the SPY control (+10.39%); one quarter is a pilot, not proof.",
@@ -501,7 +645,8 @@
         "max_drawdown_pct": null,
         "sharpe": -0.71,
         "sortino": null,
-        "total_return_pct": -19.57
+        "total_return_pct": -19.57,
+        "profit_factor": null
       },
       "name": "VXX EMA crossover (Market Lens Pro engine)",
       "notes": "Different engine and window from the QuantConnect runs; kept for reference, do not rank against LEAN results. 1 trade, deterministic across runs.",
@@ -515,6 +660,19 @@
       "symbol": "VXX"
     }
   ],
+  "metrics_glossary": {
+    "total_return_pct": "Total return (%): how much the account grew or shrank over the whole backtest window, from starting cash to final equity. +56.5% on $100,000 means it ended near $156,500. It says nothing about how bumpy the ride was.",
+    "cagr_pct": "CAGR (% per year): compound annual growth rate \u2014 the steady yearly rate that would produce the same total return over the same number of years. It lets you compare runs of different lengths, but the real path was never steady.",
+    "max_drawdown_pct": "Max drawdown (%): the worst peak-to-trough fall in account value during the run. A 46.4% drawdown means at some point the account was down 46.4% from its previous high \u2014 you would have had to sit through that loss on paper to reach the final result. Lower is better.",
+    "sharpe": "Sharpe ratio: return earned per unit of overall volatility (up and down swings). Higher is better. Rough guide: below 0 is losing money, 0 to 0.5 is weak, around 1 is good, above 2 is excellent (and rare / suspicious in backtests).",
+    "sortino": "Sortino ratio: like Sharpe, but it only penalises downside volatility (the harmful swings), not upside jumps. Higher is better. It can look flattering when losses are rare but large, so read it next to max drawdown.",
+    "profit_factor": "Profit factor: total gross profit from winning trades divided by total gross loss from losing trades. Above 1.0 means winners outweighed losers in dollars; 1.5 means $1.50 won for every $1 lost; below 1.0 means the strategy lost money on trades. Null means not yet read from the source engine \u2014 never estimated.",
+    "win_rate": "Win rate (%): share of closed trades that made money. A high win rate alone proves nothing \u2014 SVXY won 69% of trades and still lost 20% overall because its average loss (-8.12%) dwarfed its average win (+3.27%). Always read it with average win/loss and profit factor.",
+    "expectancy": "Expectancy: the average amount (or %) a single trade is expected to make, combining win rate and average win/loss size: (win rate x average win) - (loss rate x average loss). Positive expectancy means the average trade made money; it does not guarantee future trades will.",
+    "fees": "Fees ($): total commissions/fees charged by the simulated broker over the run. These are model assumptions, not real fills \u2014 real trading also pays bid/ask spread and slippage, which daily-bar backtests usually understate.",
+    "final_equity": "Final equity ($): account value at the end of the window, including any position still open (marked at the last price). If a position is open at the end, part of this number is unrealised and could vanish the next day.",
+    "null_values": "A null metric means 'not yet verified in the source engine', not zero. Metrics are only filled in from a completed run's statistics and orders \u2014 never guessed or back-filled from other runs."
+  },
   "notes": "One record per backtest run. Status: planned, running, failed, completed_no_fills, verified_pilot, verified_full_window. Metrics stay null until a completed result is verified in the source engine. Do not compare runs across different windows, capital, or cost models without noting it.",
   "schema_version": 1,
   "updated": "2026-12-28"

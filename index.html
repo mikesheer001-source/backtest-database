@@ -3,129 +3,733 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Backtest Database</title>
-<meta name="description" content="Every backtest run in one place: strategy, parameters, metrics, fills and notes.">
+<title>Backtest Database — equity curves, rules, code, metrics</title>
+<meta name="description" content="Every backtest run in one place: equity curves, strategy rules, logic code, profit factor, drawdown and performance metrics.">
 <style>
-:root{--bg:#0b0f14;--panel:#121922;--panel2:#182231;--text:#f2f6fb;--muted:#a9b8c9;--accent:#ffb454;--good:#4ade80;--bad:#f87171;--line:#263447;--focus:#7dd3fc}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:var(--accent)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-header{padding:2rem 1.25rem 1rem;max-width:1180px;margin:auto}
-h1{font-size:2.4rem;line-height:1.1;margin:.2rem 0}.sub{color:var(--muted);max-width:70ch}
-main{max-width:1180px;margin:auto;padding:0 1.25rem 3rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1rem 0}
-.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem}
-.stat b{font-size:1.8rem;display:block}.stat span{color:var(--muted)}
-.controls{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0}
-input,select,button,textarea{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;font:inherit}
+:root{
+  --bg:#0a0e13;--panel:#121a26;--panel2:#1a2639;--text:#f5f8fc;--muted:#b7c6da;
+  --accent:#ffb454;--good:#4ade80;--bad:#ff8a8a;--line:#33465f;--focus:#7dd3fc;
+  --c1:#ffb454;--c2:#4ade80;--c3:#7dd3fc;--c4:#f0abfc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:19px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#1a1205;
+  padding:.7rem 1rem;font-weight:700;z-index:10}
+.skip:focus{left:0}
+header,main,footer{max-width:1240px;margin:auto;padding-left:1.25rem;padding-right:1.25rem}
+header{padding-top:2rem;padding-bottom:.5rem}
+main{padding-bottom:3rem}
+footer{color:var(--muted);padding-bottom:2.5rem;font-size:1rem}
+h1{font-size:2.6rem;line-height:1.1;margin:.3rem 0}
+h2{font-size:1.6rem;line-height:1.25}
+.sub{color:var(--muted);max-width:75ch}
+.badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.9rem;font-weight:700;background:var(--panel2)}
+.badge.running{color:var(--accent)}
+.badge.verified_pilot,.badge.verified_full_window{color:var(--good)}
+.badge.failed{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin:1.2rem 0}
+.stat,.card,section.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.stat b{font-size:2rem;display:block;line-height:1.2}
+.stat span{color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;margin:1.4rem 0}
+.controls label{display:grid;gap:.3rem;color:var(--muted);font-size:1rem;font-weight:600}
+input,select,button,textarea{background:var(--panel2);color:var(--text);
+  border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;font:inherit}
 button{cursor:pointer;background:var(--accent);color:#1a1205;border:0;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1rem}
-.card h2{font-size:1.25rem;margin:.35rem 0}.meta{color:var(--muted);font-size:.95rem}
-.badge{display:inline-block;padding:.12rem .55rem;border-radius:999px;border:1px solid var(--line);font-size:.85rem;font-weight:700}
-.running{color:var(--accent)}.verified_pilot,.verified_full_window{color:var(--good)}.failed{color:var(--bad)}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .9rem;margin:.8rem 0}.metrics div{display:flex;justify-content:space-between;gap:.5rem}
-.metrics span{color:var(--muted)}details{margin-top:.6rem}summary{cursor:pointer;color:var(--accent);font-weight:700}
-pre{white-space:pre-wrap;word-break:break-word;background:#0a0e13;padding:.8rem;border-radius:10px;font-size:.9rem}
-section.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-top:1.5rem}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem}label{display:grid;gap:.25rem;color:var(--muted)}
-footer{color:var(--muted);max-width:1180px;margin:auto;padding:0 1.25rem 2rem}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.checkline{display:flex;gap:.55rem;align-items:center;color:var(--text);font-weight:600;padding-bottom:.7rem}
+.controls label.checkline{display:flex;flex-direction:row}
+input[type=checkbox]{width:1.35rem;height:1.35rem;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:1.1rem}
+@media (max-width:460px){.grid{grid-template-columns:1fr}h1{font-size:2.1rem}}
+.card h3{font-size:1.35rem;line-height:1.3;margin:.5rem 0 .3rem}
+.meta{color:var(--muted);font-size:1rem}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1rem;margin:.9rem 0}
+.metrics div{display:flex;justify-content:space-between;gap:.6rem;border-bottom:1px dotted var(--line);padding-bottom:.2rem}
+.metrics span{color:var(--muted)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+figure.chart{margin:.8rem 0 .4rem}
+figure.chart svg{width:100%;height:auto;display:block;background:#0d141f;border:1px solid var(--line);border-radius:12px}
+figcaption{color:var(--muted);font-size:.98rem;margin-top:.45rem}
+.nocurve{border:1px dashed var(--line);border-radius:12px;padding:1rem;color:var(--muted);margin:.8rem 0}
+details{margin-top:.7rem}
+summary{cursor:pointer;color:var(--accent);font-weight:700;padding:.3rem 0}
+pre{white-space:pre-wrap;word-break:break-word;background:#070b10;border:1px solid var(--line);
+  padding:1rem;border-radius:12px;font-size:.95rem;line-height:1.5;overflow-x:auto}
+section.panel{margin-top:1.8rem}
+table{border-collapse:collapse;width:100%;margin-top:1rem;font-size:1.02rem}
+th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--panel2)}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;margin:.6rem 0;font-weight:700}
+.legend .swatch{display:inline-block;width:1.6rem;height:.35rem;border-radius:2px;
+  vertical-align:middle;margin-right:.45rem}
+.rules li{margin:.45rem 0}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem}
+form.add label{display:grid;gap:.3rem;color:var(--muted);font-weight:600}
+.notice{border-left:6px solid var(--accent);background:var(--panel2);
+  padding:.8rem 1rem;border-radius:0 12px 12px 0;margin:1rem 0}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
+<a class="skip" href="#runsHeading">Skip to backtest runs</a>
 <header>
-<div class="badge">QuantConnect · LEAN · parameter sweeps</div>
-<h1>Backtest Database</h1>
-<p class="sub">Every run in one place — strategy, parameters, entry and take-profit settings, verified metrics and fills. Metrics stay blank until a completed result is checked in the source engine, and pilots are never ranked against full-window runs.</p>
+  <span class="badge">QuantConnect · LEAN · parameter sweeps</span>
+  <h1>Backtest Database</h1>
+  <p class="sub">Every run in one place — equity curve, strategy rules, logic code, profit factor,
+  drawdown and performance metrics. Metrics stay blank until a completed result is checked in the
+  source engine, and pilots are never ranked against full-window runs. Historical simulation only —
+  backtests do not establish future profitability.</p>
 </header>
 <main>
-<div class="stats" id="stats" aria-label="Summary"></div>
-<div class="controls">
-<input id="q" type="search" placeholder="Search strategy, symbol, notes…" aria-label="Search backtests" size="32">
-<select id="symbol" aria-label="Filter by symbol"><option value="">All symbols</option></select>
-<select id="status" aria-label="Filter by status"><option value="">All statuses</option></select>
-<select id="sort" aria-label="Sort backtests">
-<option value="new">Newest first</option><option value="return">Total return</option>
-<option value="sharpe">Sharpe</option><option value="drawdown">Max drawdown (least bad)</option>
-</select>
-</div>
-<div class="grid" id="grid"></div>
-<p id="empty" hidden>No runs match that filter.</p>
+  <div class="stats" id="stats" aria-label="Summary statistics"></div>
+  <div class="notice" id="equityNotice" hidden></div>
 
-<section class="panel">
-<h2>Add a run to the database</h2>
-<p class="sub">GitHub Pages is static, so this form builds the JSON record for <code>data/backtests.json</code>. Copy it into that file's <code>backtests</code> array and push — the site updates itself. Or just tell Muse the result and it will add it.</p>
-<form id="add">
-<label>Name<input name="name" required placeholder="VXX RSI(2) entry 15, TP 5%"></label>
-<label>Symbol<input name="symbol" required placeholder="VXX"></label>
-<label>Strategy<input name="strategy" placeholder="RSI mean reversion, long only"></label>
-<label>Status<select name="status"><option>planned</option><option>running</option><option>verified_pilot</option><option>verified_full_window</option><option>completed_no_fills</option><option>failed</option></select></label>
-<label>Start<input name="start" type="date"></label>
-<label>End<input name="end" type="date"></label>
-<label>Total return %<input name="total_return_pct" type="number" step="any"></label>
-<label>Sharpe<input name="sharpe" type="number" step="any"></label>
-<label>Max drawdown %<input name="max_drawdown_pct" type="number" step="any"></label>
-<label>Orders / fills<input name="orders" type="number" step="1"></label>
-<button type="submit">Build JSON record</button>
-</form>
-<pre id="out" aria-live="polite"></pre>
-<button id="copy" hidden>Copy JSON</button>
-</section>
-</main>
-<footer>Data: <a href="data/backtests.json">data/backtests.json</a> · Strategy code lives in <code>strategies/</code> · Historical simulation only — backtests do not establish future profitability.</footer>
-<script>
-const fmt=(v,suffix='')=>v===null||v===undefined?'—':v+suffix;
-const money=v=>v===null||v===undefined?'—':'$'+Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
-let runs=[];
-async function load(){
-  const r=await fetch('data/backtests.json'); const d=await r.json(); runs=d.backtests;
-  const symbols=[...new Set(runs.map(x=>x.symbol).filter(Boolean))].sort();
-  const statuses=[...new Set(runs.map(x=>x.status).filter(Boolean))].sort();
-  for(const s of symbols) document.getElementById('symbol').insertAdjacentHTML('beforeend',`<option>${s}</option>`);
-  for(const s of statuses) document.getElementById('status').insertAdjacentHTML('beforeend',`<option>${s}</option>`);
-  render();
-}
-function render(){
-  const q=document.getElementById('q').value.toLowerCase();
-  const sym=document.getElementById('symbol').value, st=document.getElementById('status').value, sort=document.getElementById('sort').value;
-  let list=runs.filter(x=>(!sym||x.symbol===sym)&&(!st||x.status===st)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
-  const key={return:x=>x.metrics.total_return_pct,sharpe:x=>x.metrics.sharpe,drawdown:x=>x.metrics.max_drawdown_pct}[sort];
-  if(key) list=[...list].sort((a,b)=>(key(b)??-Infinity)-(key(a)??-Infinity));
-  const verified=runs.filter(x=>x.status.startsWith('verified')).length;
-  document.getElementById('stats').innerHTML=[[runs.length,'runs in database'],[verified,'verified results'],[runs.filter(x=>x.status==='running').length,'running now'],[new Set(runs.map(x=>x.symbol)).size,'symbols']]
-    .map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
-  document.getElementById('grid').innerHTML=list.map(x=>`<article class="card">
-    <span class="badge ${x.status}">${x.status.replaceAll('_',' ')}</span> <span class="badge">${x.symbol||'—'}</span>
-    <h2>${x.name}</h2>
-    <div class="meta">${x.strategy||''}<br>${x.engine||''} · ${x.start||'?'} → ${x.end||'?'}${x.resolution?' · '+x.resolution:''} · benchmark ${x.benchmark||'—'}</div>
-    <div class="metrics">
-      <div><span>Total return</span><b>${fmt(x.metrics.total_return_pct,'%')}</b></div>
-      <div><span>CAGR</span><b>${fmt(x.metrics.cagr_pct,'%')}</b></div>
-      <div><span>Sharpe</span><b>${fmt(x.metrics.sharpe)}</b></div>
-      <div><span>Sortino</span><b>${fmt(x.metrics.sortino)}</b></div>
-      <div><span>Max drawdown</span><b>${fmt(x.metrics.max_drawdown_pct,'%')}</b></div>
-      <div><span>Final equity</span><b>${money(x.metrics.final_equity)}</b></div>
-      <div><span>Orders</span><b>${fmt(x.fills.orders)}</b></div>
-      <div><span>Entries / exits</span><b>${fmt(x.fills.entries)} / ${fmt(x.fills.exits)}</b></div>
+  <div class="controls" role="search">
+    <label>Search
+      <input id="searchBox" type="search" size="30" placeholder="Strategy, symbol, notes…">
+    </label>
+    <label>Symbol
+      <select id="filterSymbol"><option value="">All symbols</option></select>
+    </label>
+    <label>Status
+      <select id="filterStatus"><option value="">All statuses</option></select>
+    </label>
+    <label>Sort by
+      <select id="sortBy">
+        <option value="new">Newest first</option>
+        <option value="return">Total return (best first)</option>
+        <option value="sharpe">Sharpe (best first)</option>
+        <option value="drawdown">Max drawdown (least bad first)</option>
+        <option value="profit_factor">Profit factor (best first)</option>
+      </select>
+    </label>
+    <label class="checkline">
+      <input type="checkbox" id="showDrawdown"> Show drawdown under each curve
+    </label>
+  </div>
+
+  <h2 id="runsHeading" tabindex="-1">Runs</h2>
+  <p class="sub" id="compareHint">Tick “Compare” on up to 4 runs to overlay their equity curves below.</p>
+  <div class="grid" id="grid"></div>
+  <p id="emptyMsg" hidden>No runs match that filter.</p>
+  <p id="loadError" class="notice" hidden></p>
+
+  <section class="panel" id="compareSection" aria-labelledby="compareHeading">
+    <h2 id="compareHeading">Compare runs</h2>
+    <p class="sub" id="compareEmpty">No runs selected yet. Tick “Compare” on any run card (up to 4).</p>
+    <div id="compareBody" hidden>
+      <div class="legend" id="compareLegend"></div>
+      <figure class="chart">
+        <div id="compareChart"></div>
+        <figcaption id="compareCaption"></figcaption>
+      </figure>
+      <div id="compareTable"></div>
+      <p><button type="button" class="secondary" id="clearCompare">Clear comparison</button></p>
     </div>
-    ${Object.keys(x.parameters||{}).length?`<div class="meta">Parameters: ${Object.entries(x.parameters).map(([k,v])=>k+'='+v).join(', ')}</div>`:''}
-    <details><summary>Notes &amp; provenance</summary><p>${x.notes||''}</p>
-    ${x.run_id?`<p class="meta">Run: ${x.run_id}</p>`:''}
-    ${x.code?`<p><a href="${x.code}">Strategy code</a></p>`:''}
-    ${x.project_url?`<p><a href="${x.project_url}">Project</a></p>`:''}</details>
-  </article>`).join('');
-  document.getElementById('empty').hidden=list.length>0;
+  </section>
+
+  <section class="panel" aria-labelledby="rulesHeading">
+    <h2 id="rulesHeading">Strategy rules (plain English)</h2>
+    <p class="sub">Generated from the selected run’s saved parameters. The logic is the same code for
+    every RSI sweep run — only the parameter values change.</p>
+    <label style="display:grid;gap:.3rem;color:var(--muted);font-weight:600;max-width:560px">Parameter set
+      <select id="rulesRun"></select>
+    </label>
+    <div id="rulesBody"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="codeHeading">
+    <h2 id="codeHeading">Strategy logic code</h2>
+    <p class="sub">Saved and versioned in this repo at
+      <a href="strategies/vxx_rsi_parameter_pilot.py"><code>strategies/vxx_rsi_parameter_pilot.py</code></a>
+      — the exact QuantConnect LEAN algorithm behind the RSI sweep runs. Parameters above are passed
+      in per run; the code itself does not change between sweep variants.</p>
+    <p><button type="button" id="copyCode">Copy code</button>
+       <span id="copyCodeMsg" aria-live="polite"></span></p>
+    <pre id="codePre" tabindex="0" aria-label="Strategy source code">Loading code…</pre>
+  </section>
+
+  <section class="panel" aria-labelledby="addHeading">
+    <h2 id="addHeading">Add a run to the database</h2>
+    <p class="sub">GitHub Pages is static, so this form builds the JSON record for
+      <code>data/backtests.json</code>. Copy it into that file’s <code>backtests</code> array and push —
+      the site updates itself. Or just tell Muse the result and it will add it.</p>
+    <form class="add" id="addForm">
+      <label>Name<input name="name" required placeholder="VXX RSI(2) entry 15, TP 5%"></label>
+      <label>Symbol<input name="symbol" required placeholder="VXX"></label>
+      <label>Strategy<input name="strategy" placeholder="RSI mean reversion, long only"></label>
+      <label>Status
+        <select name="status">
+          <option>planned</option><option>running</option><option>verified_pilot</option>
+          <option>verified_full_window</option><option>completed_no_fills</option><option>failed</option>
+        </select>
+      </label>
+      <label>Start<input name="start" type="date"></label>
+      <label>End<input name="end" type="date"></label>
+      <label>Total return %<input name="total_return_pct" type="number" step="any"></label>
+      <label>CAGR %<input name="cagr_pct" type="number" step="any"></label>
+      <label>Max drawdown %<input name="max_drawdown_pct" type="number" step="any"></label>
+      <label>Sharpe<input name="sharpe" type="number" step="any"></label>
+      <label>Sortino<input name="sortino" type="number" step="any"></label>
+      <label>Profit factor<input name="profit_factor" type="number" step="any" placeholder="gross wins ÷ gross losses"></label>
+      <label>Final equity $<input name="final_equity" type="number" step="any"></label>
+      <label>Fees $<input name="fees" type="number" step="any"></label>
+      <label>Orders<input name="orders" type="number" step="1"></label>
+      <label>Entries<input name="entries" type="number" step="1"></label>
+      <label>Exits<input name="exits" type="number" step="1"></label>
+      <button type="submit">Build JSON record</button>
+    </form>
+    <pre id="addOut" aria-live="polite"></pre>
+    <button type="button" id="copyJson" hidden>Copy JSON</button>
+  </section>
+</main>
+<footer>
+  Data: <a href="data/backtests.json">data/backtests.json</a> ·
+  Equity curves: <a href="data/equity.json">data/equity.json</a> ·
+  Code: <code>strategies/</code> · Repo:
+  <a href="https://github.com/mikesheer001-source/backtest-database">mikesheer001-source/backtest-database</a>
+</footer>
+
+<script>
+"use strict";
+/* Backtest Database v2.
+   IMPORTANT: always use document.getElementById — never bare id globals.
+   (window.status shadowing broke v1 rendering.) */
+
+var runs = [];
+var curves = {};        /* id -> {dates:[], equity:[], qc_return_pct, replica_return_pct} */
+var equityNote = "";
+var compareIds = [];    /* up to 4 run ids, in selection order */
+var COMPARE_COLORS = ["#ffb454", "#4ade80", "#7dd3fc", "#f0abfc"];
+var COMPARE_DASHES = ["", "10 6", "3 6", "16 6 3 6"];
+
+function el(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-for(const id of ['q','symbol','status','sort']) document.getElementById(id).addEventListener('input',render);
-document.getElementById('add').addEventListener('submit',e=>{
-  e.preventDefault(); const f=new FormData(document.getElementById('add')), num=k=>f.get(k)===''?null:Number(f.get(k));
-  const rec={id:'run-'+Date.now(),name:f.get('name'),engine:'QuantConnect LEAN (cloud)',strategy:f.get('strategy'),
-    symbol:f.get('symbol').toUpperCase(),benchmark:'SPY',status:f.get('status'),start:f.get('start')||null,end:f.get('end')||null,
-    resolution:'daily',initial_cash:100000,parameters:{},
-    metrics:{total_return_pct:num('total_return_pct'),cagr_pct:null,max_drawdown_pct:num('max_drawdown_pct'),sharpe:num('sharpe'),sortino:null,final_equity:null,fees:null},
-    fills:{entries:null,exits:null,orders:num('orders')},run_id:null,project_url:null,code:null,notes:''};
-  document.getElementById('out').textContent=JSON.stringify(rec,null,2)+','; document.getElementById('copy').hidden=false;
+function num(v) { return (v === null || v === undefined || v === "" || isNaN(v)) ? null : Number(v); }
+function fmt(v, suffix, digits) {
+  var n = num(v);
+  if (n === null) return "—";
+  return n.toFixed(digits === undefined ? 2 : digits) + (suffix || "");
+}
+function fmtSigned(v, suffix) {
+  var n = num(v);
+  if (n === null) return "—";
+  return (n > 0 ? "+" : "") + n.toFixed(2) + (suffix || "");
+}
+function money(v) {
+  var n = num(v);
+  if (n === null) return "—";
+  return "$" + n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+}
+function cls(v) { var n = num(v); return n === null ? "" : (n >= 0 ? "pos" : "neg"); }
+function metricsOf(r) { return r.metrics || {}; }
+function fillsOf(r) { return r.fills || {}; }
+function paramsOf(r) { return r.parameters || {}; }
+
+/* ---------- equity / drawdown maths ---------- */
+function cleanSeries(curve) {
+  if (!curve || !Array.isArray(curve.equity)) return null;
+  var dates = Array.isArray(curve.dates) ? curve.dates : [];
+  var pts = [];
+  for (var i = 0; i < curve.equity.length; i++) {
+    var v = num(curve.equity[i]);
+    if (v !== null && v > 0) pts.push({ d: dates[i] || "", v: v });
+  }
+  return pts.length >= 2 ? pts : null;
+}
+function drawdownPct(pts) {
+  var peak = -Infinity, out = [];
+  for (var i = 0; i < pts.length; i++) {
+    if (pts[i].v > peak) peak = pts[i].v;
+    out.push(peak > 0 ? (pts[i].v / peak - 1) * 100 : 0);
+  }
+  return out;
+}
+function downsample(pts, maxPts) {
+  if (pts.length <= maxPts) return pts;
+  var step = Math.ceil(pts.length / maxPts), out = [];
+  for (var i = 0; i < pts.length; i += step) out.push(pts[i]);
+  if (out[out.length - 1] !== pts[pts.length - 1]) out.push(pts[pts.length - 1]);
+  return out;
+}
+
+/* ---------- SVG chart builder (no external dependencies) ---------- */
+function svgChart(opts) {
+  /* opts: {series:[{pts:[{d,v}],color,dash,label}], width,height,
+            yFormat, ariaLabel, showDrawdown (single series only)} */
+  var W = opts.width || 640, H = opts.height || 300;
+  var ddH = opts.showDrawdown ? 84 : 0;
+  var padL = 78, padR = 14, padT = 16, padB = 34;
+  var plotW = W - padL - padR, plotH = H - padT - padB - ddH;
+  var all = [];
+  opts.series.forEach(function (s) { s.pts.forEach(function (p) { all.push(p.v); }); });
+  var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+  if (min === max) { min *= 0.99; max *= 1.01; }
+  var pad = (max - min) * 0.06; min -= pad; max += pad;
+  function X(i, n) { return padL + (n <= 1 ? 0 : (i / (n - 1)) * plotW); }
+  function Y(v) { return padT + (1 - (v - min) / (max - min)) * plotH; }
+  var g = [];
+  g.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' +
+         esc(opts.ariaLabel) + '" xmlns="http://www.w3.org/2000/svg">');
+  g.push("<title>" + esc(opts.ariaLabel) + "</title>");
+  /* gridlines + y labels (min / mid / max) */
+  [min + pad, (min + max) / 2, max - pad].forEach(function (v) {
+    var y = Y(v);
+    g.push('<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) +
+           '" y2="' + y.toFixed(1) + '" stroke="#33465f" stroke-width="1"/>');
+    g.push('<text x="' + (padL - 8) + '" y="' + (y + 6).toFixed(1) +
+           '" fill="#b7c6da" font-size="17" text-anchor="end">' +
+           esc(opts.yFormat(v)) + "</text>");
+  });
+  /* start-value reference line when in range */
+  var startV = opts.series[0].pts[0].v;
+  if (startV > min && startV < max) {
+    g.push('<line x1="' + padL + '" y1="' + Y(startV).toFixed(1) + '" x2="' + (W - padR) +
+           '" y2="' + Y(startV).toFixed(1) +
+           '" stroke="#b7c6da" stroke-width="1" stroke-dasharray="5 6"/>');
+  }
+  opts.series.forEach(function (s, si) {
+    var pts = downsample(s.pts, 420), n = pts.length;
+    var line = pts.map(function (p, i) {
+      return (i === 0 ? "M" : "L") + X(i, n).toFixed(1) + "," + Y(p.v).toFixed(1);
+    }).join(" ");
+    if (opts.series.length === 1) {
+      /* area fill + drawdown shading between equity and its running peak */
+      var peak = -Infinity, peakLine = [];
+      pts.forEach(function (p, i) {
+        if (p.v > peak) peak = p.v;
+        peakLine.push(X(i, n).toFixed(1) + "," + Y(peak).toFixed(1));
+      });
+      var base = (padT + plotH).toFixed(1);
+      g.push('<path d="' + line + " L" + X(n - 1, n).toFixed(1) + "," + base +
+             " L" + X(0, n).toFixed(1) + "," + base + ' Z" fill="' + s.color +
+             '" fill-opacity="0.14" stroke="none"/>');
+      g.push('<polygon points="' +
+             pts.map(function (p, i) { return X(i, n).toFixed(1) + "," + Y(p.v).toFixed(1); }).join(" ") +
+             " " + peakLine.slice().reverse().join(" ") +
+             '" fill="#ff8a8a" fill-opacity="0.22" stroke="none"/>');
+    }
+    g.push('<path d="' + line + '" fill="none" stroke="' + s.color +
+           '" stroke-width="3" stroke-linejoin="round"' +
+           (s.dash ? ' stroke-dasharray="' + s.dash + '"' : "") + "/>");
+    var last = pts[n - 1];
+    g.push('<circle cx="' + X(n - 1, n).toFixed(1) + '" cy="' + Y(last.v).toFixed(1) +
+           '" r="5" fill="' + s.color + '"/>');
+  });
+  /* x labels: first / last date of first series */
+  var first = opts.series[0].pts[0], lastP = opts.series[0].pts[opts.series[0].pts.length - 1];
+  if (first.d) g.push('<text x="' + padL + '" y="' + (H - ddH - 8) +
+    '" fill="#b7c6da" font-size="17">' + esc(first.d) + "</text>");
+  if (lastP.d) g.push('<text x="' + (W - padR) + '" y="' + (H - ddH - 8) +
+    '" fill="#b7c6da" font-size="17" text-anchor="end">' + esc(lastP.d) + "</text>");
+  /* optional drawdown panel */
+  if (opts.showDrawdown && opts.series.length === 1) {
+    var pts2 = downsample(opts.series[0].pts, 420), n2 = pts2.length;
+    var dd = drawdownPct(pts2);
+    var ddMin = Math.min.apply(null, dd.concat([0]));
+    var top = H - ddH + 8, bot = H - 26;
+    function DY(v) { return ddMin === 0 ? top : top + (v / ddMin) * (bot - top); }
+    var ddLine = dd.map(function (v, i) {
+      return (i === 0 ? "M" : "L") + X(i, n2).toFixed(1) + "," + DY(v).toFixed(1);
+    }).join(" ");
+    g.push('<line x1="' + padL + '" y1="' + top + '" x2="' + (W - padR) + '" y2="' + top +
+           '" stroke="#33465f"/>');
+    g.push('<path d="' + ddLine + " L" + X(n2 - 1, n2).toFixed(1) + "," + top +
+           " L" + X(0, n2).toFixed(1) + "," + top +
+           ' Z" fill="#ff8a8a" fill-opacity="0.35" stroke="#ff8a8a" stroke-width="2"/>');
+    g.push('<text x="' + (padL - 8) + '" y="' + (top + 6) +
+           '" fill="#b7c6da" font-size="16" text-anchor="end">0%</text>');
+    g.push('<text x="' + (padL - 8) + '" y="' + (bot + 5) +
+           '" fill="#ff8a8a" font-size="16" text-anchor="end">' + ddMin.toFixed(0) + "%</text>");
+    g.push('<text x="' + padL + '" y="' + (H - 4) +
+           '" fill="#b7c6da" font-size="16">Drawdown from peak</text>');
+  }
+  g.push("</svg>");
+  return g.join("");
+}
+
+function curveSummary(run, pts, curve) {
+  var start = pts[0].v, end = pts[pts.length - 1].v;
+  var peak = Math.max.apply(null, pts.map(function (p) { return p.v; }));
+  var trough = Math.min.apply(null, pts.map(function (p) { return p.v; }));
+  var dd = Math.min.apply(null, drawdownPct(pts));
+  var s = "Equity curve for " + run.name + ": starts " + money(start) +
+    (pts[0].d ? " on " + pts[0].d : "") + ", ends " + money(end) +
+    (pts[pts.length - 1].d ? " on " + pts[pts.length - 1].d : "") +
+    " (" + fmtSigned((end / start - 1) * 100, "%") + "). Peak " + money(peak) +
+    ", trough " + money(trough) + ", deepest drawdown on this curve " + dd.toFixed(1) + "%.";
+  if (curve && num(curve.qc_return_pct) !== null) {
+    s += " QuantConnect reported " + fmtSigned(curve.qc_return_pct, "%") + " for this run";
+    if (num(curve.replica_return_pct) !== null)
+      s += "; this replica curve returns " + fmtSigned(curve.replica_return_pct, "%");
+    s += ".";
+  }
+  return s;
+}
+
+/* ---------- rules generated from parameters ---------- */
+function rulesHtml(run) {
+  var p = paramsOf(run);
+  if (num(p.entry_rsi_below) === null) {
+    return "<p class=\"sub\">No RSI parameters saved for <b>" + esc(run.name) +
+      "</b> — see its notes on the run card. Pick an RSI sweep run above for the generated rules.</p>";
+  }
+  var rsiPeriod = num(p.rsi_period) === null ? 2 : p.rsi_period;
+  var pos = num(p.position_pct) === null ? 95 : p.position_pct;
+  var items = [
+    "<b>Instrument:</b> " + esc(run.symbol || "the chosen symbol") +
+      ", long only (never short), daily bars, benchmark " + esc(run.benchmark || "SPY") + ".",
+    "<b>Indicator:</b> RSI(" + esc(rsiPeriod) + ") with Wilder smoothing, computed on completed daily closes.",
+    "<b>Entry:</b> when flat and RSI(" + esc(rsiPeriod) + ") closes <b>below " +
+      esc(p.entry_rsi_below) + "</b> (deeply oversold), buy with a market order after that bar completes.",
+    "<b>Position size:</b> " + esc(pos) + "% of portfolio value in the one position; no leverage, no pyramiding.",
+    "<b>Take-profit exit:</b> sell everything when the position is up <b>+" +
+      esc(p.take_profit_pct) + "%</b> from the entry price.",
+    "<b>Stop-loss exit:</b> sell everything when the position is down <b>−" +
+      esc(p.stop_loss_pct) + "%</b> from the entry price.",
+    "<b>RSI exit:</b> sell everything when RSI(" + esc(rsiPeriod) + ") closes <b>above " +
+      esc(p.exit_rsi_above) + "</b> (momentum recovered).",
+    "<b>Time exit:</b> sell everything after holding <b>" + esc(p.max_hold_days) +
+      " calendar days</b>, whichever exit triggers first.",
+    "<b>Signal timing:</b> signals use the completed daily bar only — no look-ahead; orders are market orders placed after the signal bar.",
+    "<b>Warm-up:</b> at least 30 daily bars (or 5× the RSI period) before the first possible trade.",
+    "<b>Costs:</b> QuantConnect default fees/slippage for the asset; fees are reported per run on its card. Daily-bar exits can gap past the take-profit/stop thresholds, so realised exits may overshoot them."
+  ];
+  return "<p class=\"sub\">Rules for <b>" + esc(run.name) + "</b> (" +
+    esc(run.start || "?") + " → " + esc(run.end || "?") + ", starting cash " +
+    money(run.initial_cash) + "):</p><ul class=\"rules\"><li>" +
+    items.join("</li><li>") + "</li></ul>";
+}
+
+/* ---------- run cards ---------- */
+function cardHtml(run) {
+  var m = metricsOf(run), f = fillsOf(run), p = paramsOf(run);
+  var curve = curves[run.id], pts = cleanSeries(curve);
+  var checked = compareIds.indexOf(run.id) !== -1;
+  var compareFull = !checked && compareIds.length >= 4;
+  var h = [];
+  h.push('<article class="card" aria-label="' + esc(run.name) + '">');
+  h.push('<span class="badge ' + esc(run.status) + '">' +
+         esc(String(run.status || "").replace(/_/g, " ")) + "</span> " +
+         '<span class="badge">' + esc(run.symbol || "—") + "</span>");
+  h.push("<h3>" + esc(run.name) + "</h3>");
+  h.push('<div class="meta">' + esc(run.strategy || "") + "<br>" +
+         esc(run.engine || "") + " · " + esc(run.start || "?") + " → " + esc(run.end || "?") +
+         (run.resolution ? " · " + esc(run.resolution) : "") +
+         " · benchmark " + esc(run.benchmark || "—") +
+         " · start " + money(run.initial_cash) + "</div>");
+  if (pts) {
+    var summary = curveSummary(run, pts, curve);
+    h.push('<figure class="chart">' + svgChart({
+      series: [{ pts: pts, color: "#ffb454", dash: "", label: run.name }],
+      width: 640, height: el("showDrawdown").checked ? 380 : 300,
+      yFormat: function (v) { return "$" + Math.round(v / 1000) + "k"; },
+      ariaLabel: summary,
+      showDrawdown: el("showDrawdown").checked
+    }) + "<figcaption>" + esc(summary) +
+      (equityNote ? " <b>Replica curve</b> — see “About the equity curves” at the top." : "") +
+      "</figcaption></figure>");
+  } else {
+    h.push('<div class="nocurve">No equity curve saved for this run yet' +
+           (equityNote ? "" : " (data/equity.json not published)") + ".</div>");
+  }
+  h.push('<div class="metrics">' +
+    "<div><span>Total return</span><b class=\"" + cls(m.total_return_pct) + "\">" + fmtSigned(m.total_return_pct, "%") + "</b></div>" +
+    "<div><span>CAGR</span><b class=\"" + cls(m.cagr_pct) + "\">" + fmtSigned(m.cagr_pct, "%") + "</b></div>" +
+    "<div><span>Profit factor</span><b>" + fmt(m.profit_factor) + "</b></div>" +
+    "<div><span>Max drawdown</span><b class=\"neg\">" + fmt(m.max_drawdown_pct, "%") + "</b></div>" +
+    "<div><span>Sharpe</span><b>" + fmt(m.sharpe) + "</b></div>" +
+    "<div><span>Sortino</span><b>" + fmt(m.sortino) + "</b></div>" +
+    "<div><span>Final equity</span><b>" + money(m.final_equity) + "</b></div>" +
+    "<div><span>Fees</span><b>" + money(m.fees) + "</b></div>" +
+    "<div><span>Orders</span><b>" + fmt(f.orders, "", 0) + "</b></div>" +
+    "<div><span>Entries / exits</span><b>" + fmt(f.entries, "", 0) + " / " + fmt(f.exits, "", 0) + "</b></div>" +
+    "</div>");
+  if (Object.keys(p).length) {
+    h.push('<div class="meta">Parameters: ' + esc(Object.keys(p).map(function (k) {
+      return k + "=" + p[k];
+    }).join(", ")) + "</div>");
+  }
+  h.push('<p><label class="checkline" style="padding:0">' +
+    '<input type="checkbox" class="compareToggle" data-run-id="' + esc(run.id) + '"' +
+    (checked ? " checked" : "") + (compareFull ? " disabled" : "") +
+    "> Compare" + (compareFull ? " (max 4 selected)" : "") + "</label></p>");
+  h.push("<details><summary>Rules, notes &amp; provenance</summary>" +
+         rulesHtml(run) +
+         (run.notes ? "<p>" + esc(run.notes) + "</p>" : "") +
+         (run.run_id ? '<p class="meta">Run: ' + esc(run.run_id) + "</p>" : "") +
+         (run.code ? '<p><a href="' + esc(run.code) + '">Strategy code in repo</a></p>' : "") +
+         (run.project_url ? '<p><a href="' + esc(run.project_url) +
+           '" target="_blank" rel="noopener">QuantConnect project</a></p>' : "") +
+         "</details>");
+  h.push("</article>");
+  return h.join("");
+}
+
+function renderStats() {
+  var verified = runs.filter(function (r) {
+    return String(r.status || "").indexOf("verified") === 0;
+  }).length;
+  var withCurves = runs.filter(function (r) { return cleanSeries(curves[r.id]); }).length;
+  var stats = [
+    [runs.length, "runs in database"],
+    [verified, "verified results"],
+    [withCurves, "equity curves"],
+    [new Set(runs.map(function (r) { return r.symbol; }).filter(Boolean)).size, "symbols"]
+  ];
+  el("stats").innerHTML = stats.map(function (s) {
+    return '<div class="stat"><b>' + s[0] + "</b><span>" + s[1] + "</span></div>";
+  }).join("");
+}
+
+function render() {
+  var q = el("searchBox").value.toLowerCase();
+  var sym = el("filterSymbol").value, st = el("filterStatus").value, sort = el("sortBy").value;
+  var list = runs.filter(function (r) {
+    return (!sym || r.symbol === sym) && (!st || r.status === st) &&
+      (!q || JSON.stringify(r).toLowerCase().indexOf(q) !== -1);
+  });
+  var keyFn = {
+    "return": function (r) { return num(metricsOf(r).total_return_pct); },
+    sharpe: function (r) { return num(metricsOf(r).sharpe); },
+    profit_factor: function (r) { return num(metricsOf(r).profit_factor); }
+  }[sort];
+  if (keyFn) {
+    list = list.slice().sort(function (a, b) {
+      var ka = keyFn(a), kb = keyFn(b);
+      if (ka === null && kb === null) return 0;
+      if (ka === null) return 1;
+      if (kb === null) return -1;
+      return kb - ka;
+    });
+  } else if (sort === "drawdown") {
+    list = list.slice().sort(function (a, b) {
+      var ka = num(metricsOf(a).max_drawdown_pct), kb = num(metricsOf(b).max_drawdown_pct);
+      if (ka === null && kb === null) return 0;
+      if (ka === null) return 1;
+      if (kb === null) return -1;
+      return ka - kb; /* least bad first */
+    });
+  } else { /* newest: latest end date first, file order as tiebreak */
+    list = list.slice().sort(function (a, b) {
+      return String(b.end || "").localeCompare(String(a.end || ""));
+    });
+  }
+  el("grid").innerHTML = list.map(cardHtml).join("");
+  el("emptyMsg").hidden = list.length > 0;
+  var toggles = el("grid").querySelectorAll(".compareToggle");
+  Array.prototype.forEach.call(toggles, function (t) {
+    t.addEventListener("change", function () {
+      var id = t.getAttribute("data-run-id");
+      if (t.checked) {
+        if (compareIds.length < 4 && compareIds.indexOf(id) === -1) compareIds.push(id);
+      } else {
+        compareIds = compareIds.filter(function (x) { return x !== id; });
+      }
+      render(); /* refresh disabled states */
+      renderCompare();
+    });
+  });
+}
+
+/* ---------- compare mode ---------- */
+function renderCompare() {
+  var selected = compareIds.map(function (id) {
+    return runs.filter(function (r) { return r.id === id; })[0];
+  }).filter(Boolean);
+  el("compareEmpty").hidden = selected.length > 0;
+  el("compareBody").hidden = selected.length === 0;
+  if (!selected.length) return;
+  var series = [], legend = [], rows = [];
+  selected.forEach(function (run, i) {
+    var color = COMPARE_COLORS[i % COMPARE_COLORS.length];
+    legend.push('<span><span class="swatch" style="background:' + color + '"></span>' +
+                esc(run.name) + "</span>");
+    var pts = cleanSeries(curves[run.id]);
+    if (pts) {
+      var base = pts[0].v;
+      series.push({
+        pts: pts.map(function (p) { return { d: p.d, v: (p.v / base) * 100 }; }),
+        color: color, dash: COMPARE_DASHES[i % COMPARE_DASHES.length], label: run.name
+      });
+    }
+    var m = metricsOf(run), f = fillsOf(run);
+    rows.push("<tr><td><span class=\"swatch\" style=\"background:" + color +
+      ';display:inline-block;width:1.2rem;height:.35rem;border-radius:2px;margin-right:.4rem"></span>' +
+      esc(run.name) + "</td><td>" + fmtSigned(m.total_return_pct, "%") + "</td><td>" +
+      fmtSigned(m.cagr_pct, "%") + "</td><td>" + fmt(m.max_drawdown_pct, "%") + "</td><td>" +
+      fmt(m.profit_factor) + "</td><td>" + fmt(m.sharpe) + "</td><td>" + fmt(m.sortino) +
+      "</td><td>" + money(m.final_equity) + "</td><td>" + money(m.fees) + "</td><td>" +
+      fmt(f.orders, "", 0) + "</td></tr>");
+  });
+  el("compareLegend").innerHTML = legend.join("");
+  if (series.length) {
+    var names = series.map(function (s) {
+      var last = s.pts[s.pts.length - 1].v;
+      return s.label + " ends at " + last.toFixed(1);
+    }).join("; ");
+    var label = "Comparison equity curves, each normalised to 100 at its start. " + names +
+      " (100 = starting equity)." + (equityNote ? " Curve source: " + equityNote : "");
+    el("compareChart").innerHTML = svgChart({
+      series: series, width: 980, height: 420,
+      yFormat: function (v) { return v.toFixed(0); },
+      ariaLabel: label, showDrawdown: false
+    });
+    el("compareCaption").textContent = label +
+      (series.length < selected.length
+        ? " Note: " + (selected.length - series.length) +
+          " selected run(s) have no saved curve and appear in the table only."
+        : "");
+  } else {
+    el("compareChart").innerHTML =
+      '<div class="nocurve">None of the selected runs has a saved equity curve yet — metrics table below.</div>';
+    el("compareCaption").textContent = "";
+  }
+  el("compareTable").innerHTML =
+    "<table><caption class=\"visually-hidden\">Metrics for compared runs</caption><thead><tr>" +
+    "<th scope=\"col\">Run</th><th scope=\"col\">Return</th><th scope=\"col\">CAGR</th>" +
+    "<th scope=\"col\">Max DD</th><th scope=\"col\">Profit factor</th><th scope=\"col\">Sharpe</th>" +
+    "<th scope=\"col\">Sortino</th><th scope=\"col\">Final equity</th><th scope=\"col\">Fees</th>" +
+    "<th scope=\"col\">Orders</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>";
+}
+
+/* ---------- loading ---------- */
+function fillFilters() {
+  var symbols = Array.from(new Set(runs.map(function (r) { return r.symbol; }).filter(Boolean))).sort();
+  var statuses = Array.from(new Set(runs.map(function (r) { return r.status; }).filter(Boolean))).sort();
+  symbols.forEach(function (s) {
+    el("filterSymbol").insertAdjacentHTML("beforeend",
+      '<option value="' + esc(s) + '">' + esc(s) + "</option>");
+  });
+  statuses.forEach(function (s) {
+    el("filterStatus").insertAdjacentHTML("beforeend",
+      '<option value="' + esc(s) + '">' + esc(String(s).replace(/_/g, " ")) + "</option>");
+  });
+  var rsiRuns = runs.filter(function (r) {
+    return num(paramsOf(r).entry_rsi_below) !== null;
+  });
+  el("rulesRun").innerHTML = (rsiRuns.length ? rsiRuns : runs).map(function (r) {
+    return '<option value="' + esc(r.id) + '">' + esc(r.name) + "</option>";
+  }).join("");
+  var preferred = rsiRuns.filter(function (r) {
+    return r.symbol === "VXX" && num(paramsOf(r).entry_rsi_below) === 5 &&
+           num(paramsOf(r).take_profit_pct) === 20;
+  })[0] || rsiRuns[0];
+  if (preferred) el("rulesRun").value = preferred.id;
+  renderRules();
+}
+function renderRules() {
+  var id = el("rulesRun").value;
+  var run = runs.filter(function (r) { return r.id === id; })[0];
+  el("rulesBody").innerHTML = run ? rulesHtml(run) : "";
+}
+
+async function load() {
+  var backtestsP = fetch("data/backtests.json").then(function (r) {
+    if (!r.ok) throw new Error("backtests.json HTTP " + r.status);
+    return r.json();
+  });
+  var equityP = fetch("data/equity.json").then(function (r) {
+    return r.ok ? r.json() : null;   /* 404 is fine — curves just absent */
+  }).catch(function () { return null; });
+  var results = await Promise.all([backtestsP, equityP]);
+  runs = (results[0] && results[0].backtests) || [];
+  var eq = results[1];
+  if (eq && eq.curves) {
+    curves = eq.curves;
+    equityNote = [eq.note, eq.source].filter(Boolean).join(" ");
+    if (equityNote) {
+      el("equityNotice").hidden = false;
+      el("equityNotice").innerHTML = "<b>About the equity curves:</b> " + esc(equityNote);
+    }
+  }
+  fillFilters();
+  renderStats();
+  render();
+  renderCompare();
+}
+
+async function loadCode() {
+  try {
+    var r = await fetch("strategies/vxx_rsi_parameter_pilot.py");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    el("codePre").textContent = await r.text();
+  } catch (e) {
+    el("codePre").textContent =
+      "Could not load strategies/vxx_rsi_parameter_pilot.py here — open it in the repo: " +
+      "https://github.com/mikesheer001-source/backtest-database/blob/main/strategies/vxx_rsi_parameter_pilot.py";
+  }
+}
+
+/* ---------- wiring ---------- */
+["searchBox", "filterSymbol", "filterStatus", "sortBy", "showDrawdown"].forEach(function (id) {
+  el(id).addEventListener("input", render);
+  el(id).addEventListener("change", render);
 });
-document.getElementById('copy').addEventListener('click',()=>navigator.clipboard.writeText(document.getElementById('out').textContent));
-load().catch(e=>{document.getElementById('grid').innerHTML='<p>Could not load data/backtests.json.</p>';});
+el("rulesRun").addEventListener("change", renderRules);
+el("clearCompare").addEventListener("click", function () {
+  compareIds = [];
+  render();
+  renderCompare();
+});
+el("copyCode").addEventListener("click", function () {
+  var text = el("codePre").textContent;
+  function done() { el("copyCodeMsg").textContent = "Copied."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () {
+      el("copyCodeMsg").textContent = "Copy failed — select the code text manually.";
+    });
+  } else {
+    el("copyCodeMsg").textContent = "Clipboard unavailable — select the code text manually.";
+  }
+});
+el("addForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = new FormData(el("addForm"));
+  function n(k) { var v = f.get(k); return (v === "" || v === null) ? null : Number(v); }
+  var rec = {
+    id: "run-" + Date.now(),
+    name: f.get("name"), engine: "QuantConnect LEAN (cloud)",
+    strategy: f.get("strategy") || "",
+    symbol: String(f.get("symbol") || "").toUpperCase(), benchmark: "SPY",
+    status: f.get("status"), start: f.get("start") || null, end: f.get("end") || null,
+    resolution: "daily", initial_cash: 100000, parameters: {},
+    metrics: {
+      total_return_pct: n("total_return_pct"), cagr_pct: n("cagr_pct"),
+      max_drawdown_pct: n("max_drawdown_pct"), sharpe: n("sharpe"),
+      sortino: n("sortino"), profit_factor: n("profit_factor"),
+      final_equity: n("final_equity"), fees: n("fees")
+    },
+    fills: { entries: n("entries"), exits: n("exits"), orders: n("orders") },
+    run_id: null, project_url: null, code: null, notes: ""
+  };
+  el("addOut").textContent = JSON.stringify(rec, null, 2) + ",";
+  el("copyJson").hidden = false;
+});
+el("copyJson").addEventListener("click", function () {
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(el("addOut").textContent);
+});
+
+load().catch(function (e) {
+  el("loadError").hidden = false;
+  el("loadError").textContent =
+    "Could not load data/backtests.json (" + e.message +
+    "). If you opened this file directly, serve the folder over HTTP instead.";
+});
+loadCode();
 </script>
 </body>
 </html>

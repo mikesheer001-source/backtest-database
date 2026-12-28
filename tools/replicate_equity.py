@@ -58,6 +58,14 @@ VARIANTS = [
     ("qc-vxx-rsi2-entry5-tp30-2026-12-28",  "VXX",   5, 30,  56.499,  72,  71, {}),
     ("qc-vxx-rsi3-entry5-tp20-2026-12-28",  "VXX",   5, 20,  -1.620,  20,  19, {"rsi_period": 3}),
     ("qc-vxx-rsi2-entry5-tp20-exit60-2026-12-28", "VXX", 5, 20, 62.249, 74, 73, {"exit_rsi": 60}),
+    ("qc-vxx-rsi2-entry5-exit60-stop5-2026-12-28", "VXX", 5, 20, 48.701, 85, 84, {"stop_loss_pct": 5, "exit_rsi": 60}),
+    ("qc-vxx-rsi2-entry5-exit50-2026-12-28", "VXX", 5, 20, 30.630, 74, 73, {"exit_rsi": 50}),
+    ("qc-vxx-rsi2-entry5-exit55-2026-12-28", "VXX", 5, 20, 33.373, 74, 73, {"exit_rsi": 55}),
+    ("qc-vxx-rsi2-entry5-exit65-2026-12-28", "VXX", 5, 20, 96.842, 74, 73, {"exit_rsi": 65}),
+    ("qc-vxx-rsi2-entry5-exit60-stop3-2026-12-28", "VXX", 5, 20, 123.687, 96, 95, {"stop_loss_pct": 3, "exit_rsi": 60}),
+    ("qc-vxx-rsi2-entry5-exit60-maxhold5-2026-12-28", "VXX", 5, 20, 59.803, 87, 86, {"exit_rsi": 60, "max_hold_days": 5}),
+    ("qc-vixy-rsi2-entry5-exit60-stop5-2026-12-28", "VIXY", 5, 20, 44.931, 91, 90, {"stop_loss_pct": 5, "exit_rsi": 60}),
+    ("qc-uvxy-rsi2-entry5-exit60-stop5-2026-12-28", "UVXY", 5, 20, 60.602, 99, 91, {"stop_loss_pct": 5, "exit_rsi": 60}),
 ]
 
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".price_cache.json")
@@ -136,7 +144,7 @@ def fee(shares):
     return max(1.0, 0.005 * shares)
 
 
-def run_variant(bars, entry_rsi, take_profit, fill="next_open", stop_loss=STOP_LOSS, rsi_period=RSI_PERIOD, exit_rsi=EXIT_RSI):
+def run_variant(bars, entry_rsi, take_profit, fill="next_open", stop_loss=STOP_LOSS, rsi_period=RSI_PERIOD, exit_rsi=EXIT_RSI, max_hold=MAX_HOLD_DAYS):
     """Mirror on_data: signal on completed daily bar; entry_price for the
     PnL checks is the signal bar's close (as in the LEAN code), even though
     the fill happens later. Exit priority: take-profit, stop, RSI, max-hold
@@ -194,7 +202,7 @@ def run_variant(bars, entry_rsi, take_profit, fill="next_open", stop_loss=STOP_L
                     reason = "stop_loss"
                 elif rsi_value > exit_rsi:
                     reason = "exit_rsi"
-                elif held >= MAX_HOLD_DAYS:
+                elif held >= max_hold:
                     reason = "max_hold"
                 if reason:
                     exits += 1
@@ -241,7 +249,7 @@ def main():
         res = run_variant(prices[sym], entry, tp / 100.0, fill=args.fill,
                           stop_loss=ov.get("stop_loss_pct", 10) / 100.0,
                           rsi_period=ov.get("rsi_period", RSI_PERIOD),
-                          exit_rsi=ov.get("exit_rsi", EXIT_RSI))
+                          exit_rsi=ov.get("exit_rsi", EXIT_RSI), max_hold=ov.get("max_hold_days", MAX_HOLD_DAYS))
         curves[vid] = {
             "dates": res["dates"],
             "equity": res["equity"],

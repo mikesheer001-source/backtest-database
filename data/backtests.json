@@ -5645,6 +5645,621 @@
    "status": "verified_pilot",
    "strategy": "Volatility ETN naked short, VIX regime filter",
    "symbol": "VIXY"
+  },
+  {
+   "id": "local-vxx-short-tp50-sl25-contango90-2027-01-02",
+   "name": "VXX naked short TP50%/SL25% (contango90) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VXX",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2018-01-25",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 50.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "contango_entry_max_ratio": 0.9
+   },
+   "metrics": {
+    "total_return_pct": -3.67,
+    "cagr_pct": -0.42,
+    "sharpe": -0.189,
+    "sortino": -0.137,
+    "max_drawdown_pct": -5.65,
+    "profit_factor": 0.49,
+    "fees": null,
+    "final_equity": 96326.15
+   },
+   "fills": {
+    "entries": 10,
+    "exits": 10,
+    "orders": 20
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 20.0%. Contango entry gate: enter only if prior VIX/VIX3M < 0.90."
+  },
+  {
+   "id": "local-vxx-short-tp50-sl25-contango95-2027-01-02",
+   "name": "VXX naked short TP50%/SL25% (contango95) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VXX",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2018-01-25",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 50.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "contango_entry_max_ratio": 0.95
+   },
+   "metrics": {
+    "total_return_pct": 10.65,
+    "cagr_pct": 1.14,
+    "sharpe": 0.478,
+    "sortino": 0.455,
+    "max_drawdown_pct": -4.47,
+    "profit_factor": 1.66,
+    "fees": null,
+    "final_equity": 110650.0
+   },
+   "fills": {
+    "entries": 19,
+    "exits": 19,
+    "orders": 38
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 47.4%. Contango entry gate: enter only if prior VIX/VIX3M < 0.95."
+  },
+  {
+   "id": "local-vxx-short-tp50-sl25-contango100-2027-01-02",
+   "name": "VXX naked short TP50%/SL25% (contango100) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VXX",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2018-01-25",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 50.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "contango_entry_max_ratio": 1.0
+   },
+   "metrics": {
+    "total_return_pct": 11.05,
+    "cagr_pct": 1.18,
+    "sharpe": 0.467,
+    "sortino": 0.447,
+    "max_drawdown_pct": -3.74,
+    "profit_factor": 1.88,
+    "fees": null,
+    "final_equity": 111049.78
+   },
+   "fills": {
+    "entries": 18,
+    "exits": 18,
+    "orders": 36
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 50.0%. Contango entry gate: enter only if prior VIX/VIX3M < 1.00."
+  },
+  {
+   "id": "local-vixy-short-tp60-sl25-contango90-2027-01-02",
+   "name": "VIXY naked short TP60%/SL25% (contango90) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VIXY",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2011-01-04",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 60.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "contango_entry_max_ratio": 0.9
+   },
+   "metrics": {
+    "total_return_pct": 10.06,
+    "cagr_pct": 0.6,
+    "sharpe": 0.331,
+    "sortino": 0.246,
+    "max_drawdown_pct": -4.14,
+    "profit_factor": 2.3,
+    "fees": null,
+    "final_equity": 110058.15
+   },
+   "fills": {
+    "entries": 10,
+    "exits": 10,
+    "orders": 20
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 50.0%. Contango entry gate: enter only if prior VIX/VIX3M < 0.90."
+  },
+  {
+   "id": "local-vixy-short-tp60-sl25-contango95-2027-01-02",
+   "name": "VIXY naked short TP60%/SL25% (contango95) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VIXY",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2011-01-04",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 60.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "contango_entry_max_ratio": 0.95
+   },
+   "metrics": {
+    "total_return_pct": 31.65,
+    "cagr_pct": 1.74,
+    "sharpe": 0.737,
+    "sortino": 0.717,
+    "max_drawdown_pct": -5.28,
+    "profit_factor": 5.6,
+    "fees": null,
+    "final_equity": 131647.69
+   },
+   "fills": {
+    "entries": 15,
+    "exits": 15,
+    "orders": 30
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 73.3%. Contango entry gate: enter only if prior VIX/VIX3M < 0.95."
+  },
+  {
+   "id": "local-vixy-short-tp60-sl25-contango100-2027-01-02",
+   "name": "VIXY naked short TP60%/SL25% (contango100) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VIXY",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2011-01-04",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 60.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "contango_entry_max_ratio": 1.0
+   },
+   "metrics": {
+    "total_return_pct": 36.56,
+    "cagr_pct": 1.97,
+    "sharpe": 0.881,
+    "sortino": 0.91,
+    "max_drawdown_pct": -4.27,
+    "profit_factor": 4.97,
+    "fees": null,
+    "final_equity": 136562.83
+   },
+   "fills": {
+    "entries": 19,
+    "exits": 19,
+    "orders": 38
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 68.4%. Contango entry gate: enter only if prior VIX/VIX3M < 1.00."
+  },
+  {
+   "id": "local-vxx-short-tp50-sl25-backexit100-2027-01-02",
+   "name": "VXX naked short TP50%/SL25% (backexit100) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VXX",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2018-01-25",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 50.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "backwardation_exit_ratio": 1.0
+   },
+   "metrics": {
+    "total_return_pct": 7.89,
+    "cagr_pct": 0.85,
+    "sharpe": 0.323,
+    "sortino": 0.316,
+    "max_drawdown_pct": -5.25,
+    "profit_factor": 1.26,
+    "fees": null,
+    "final_equity": 107886.22
+   },
+   "fills": {
+    "entries": 121,
+    "exits": 121,
+    "orders": 242
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 43.8%. Backwardation exit: exit next open if prior VIX/VIX3M > 1.00."
+  },
+  {
+   "id": "local-vxx-short-tp50-sl25-backexit105-2027-01-02",
+   "name": "VXX naked short TP50%/SL25% (backexit105) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VXX",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2018-01-25",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 50.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "backwardation_exit_ratio": 1.05
+   },
+   "metrics": {
+    "total_return_pct": 15.81,
+    "cagr_pct": 1.66,
+    "sharpe": 0.599,
+    "sortino": 0.583,
+    "max_drawdown_pct": -5.22,
+    "profit_factor": 1.72,
+    "fees": null,
+    "final_equity": 115812.29
+   },
+   "fills": {
+    "entries": 61,
+    "exits": 61,
+    "orders": 122
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 44.3%. Backwardation exit: exit next open if prior VIX/VIX3M > 1.05."
+  },
+  {
+   "id": "local-vixy-short-tp60-sl25-backexit100-2027-01-02",
+   "name": "VIXY naked short TP60%/SL25% (backexit100) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VIXY",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2011-01-04",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 60.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "backwardation_exit_ratio": 1.0
+   },
+   "metrics": {
+    "total_return_pct": 27.65,
+    "cagr_pct": 1.54,
+    "sharpe": 0.615,
+    "sortino": 0.618,
+    "max_drawdown_pct": -5.48,
+    "profit_factor": 1.69,
+    "fees": null,
+    "final_equity": 127649.59
+   },
+   "fills": {
+    "entries": 190,
+    "exits": 190,
+    "orders": 380
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 47.4%. Backwardation exit: exit next open if prior VIX/VIX3M > 1.00."
+  },
+  {
+   "id": "local-vixy-short-tp60-sl25-backexit105-2027-01-02",
+   "name": "VIXY naked short TP60%/SL25% (backexit105) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VIXY",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2011-01-04",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 60.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "backwardation_exit_ratio": 1.05
+   },
+   "metrics": {
+    "total_return_pct": 34.82,
+    "cagr_pct": 1.89,
+    "sharpe": 0.751,
+    "sortino": 0.76,
+    "max_drawdown_pct": -5.14,
+    "profit_factor": 2.27,
+    "fees": null,
+    "final_equity": 134818.83
+   },
+   "fills": {
+    "entries": 80,
+    "exits": 80,
+    "orders": 160
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 47.5%. Backwardation exit: exit next open if prior VIX/VIX3M > 1.05."
+  },
+  {
+   "id": "local-vxx-short-tp50-sl25-evrp0-2027-01-02",
+   "name": "VXX naked short TP50%/SL25% (evrp0) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VXX",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2018-01-25",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 50.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "evrp_entry_min_pts": 0
+   },
+   "metrics": {
+    "total_return_pct": 17.01,
+    "cagr_pct": 1.78,
+    "sharpe": 0.659,
+    "sortino": 0.659,
+    "max_drawdown_pct": -3.62,
+    "profit_factor": 2.67,
+    "fees": null,
+    "final_equity": 117006.2
+   },
+   "fills": {
+    "entries": 17,
+    "exits": 17,
+    "orders": 34
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 58.8%. eVRP gate: enter only if prior VIX minus 10d realized SPY vol > 0 pts."
+  },
+  {
+   "id": "local-vxx-short-tp50-sl25-evrp2-2027-01-02",
+   "name": "VXX naked short TP50%/SL25% (evrp2) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VXX",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2018-01-25",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 50.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "evrp_entry_min_pts": 2
+   },
+   "metrics": {
+    "total_return_pct": 15.47,
+    "cagr_pct": 1.63,
+    "sharpe": 0.601,
+    "sortino": 0.597,
+    "max_drawdown_pct": -3.58,
+    "profit_factor": 2.35,
+    "fees": null,
+    "final_equity": 115473.13
+   },
+   "fills": {
+    "entries": 18,
+    "exits": 18,
+    "orders": 36
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 55.6%. eVRP gate: enter only if prior VIX minus 10d realized SPY vol > 2 pts."
+  },
+  {
+   "id": "local-vixy-short-tp60-sl25-evrp0-2027-01-02",
+   "name": "VIXY naked short TP60%/SL25% (evrp0) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VIXY",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2011-01-04",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 60.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "evrp_entry_min_pts": 0
+   },
+   "metrics": {
+    "total_return_pct": 40.81,
+    "cagr_pct": 2.16,
+    "sharpe": 0.942,
+    "sortino": 0.984,
+    "max_drawdown_pct": -4.62,
+    "profit_factor": 8.08,
+    "fees": null,
+    "final_equity": 140813.53
+   },
+   "fills": {
+    "entries": 17,
+    "exits": 17,
+    "orders": 34
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 76.5%. eVRP gate: enter only if prior VIX minus 10d realized SPY vol > 0 pts."
+  },
+  {
+   "id": "local-vixy-short-tp60-sl25-evrp2-2027-01-02",
+   "name": "VIXY naked short TP60%/SL25% (evrp2) \u2014 local engine",
+   "strategy": "Volatility ETN naked short, VIX regime filter",
+   "symbol": "VIXY",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2011-01-04",
+   "end": "2026-12-28",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, short next open if flat",
+    "take_profit_pct": 60.0,
+    "stop_loss_pct": 25.0,
+    "position_pct": 5.0,
+    "borrow_pct_yr": 3.5,
+    "cost_bp_each_side": 5,
+    "evrp_entry_min_pts": 2
+   },
+   "metrics": {
+    "total_return_pct": 40.8,
+    "cagr_pct": 2.16,
+    "sharpe": 0.938,
+    "sortino": 0.978,
+    "max_drawdown_pct": -4.62,
+    "profit_factor": 8.08,
+    "fees": null,
+    "final_equity": 140804.49
+   },
+   "fills": {
+    "entries": 17,
+    "exits": 17,
+    "orders": 34
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 3.5%/yr, 5bp costs each side. Win rate 76.5%. eVRP gate: enter only if prior VIX minus 10d realized SPY vol > 2 pts."
+  },
+  {
+   "id": "local-svxy-long-tp25-sl12.5-long10pct-2027-01-02",
+   "name": "SVXY long 10% TP25%/SL12.5% (long10pct) \u2014 local engine",
+   "strategy": "Inverse volatility ETP long, VIX regime filter",
+   "symbol": "SVXY",
+   "engine": "Local Python simulator (free stack)",
+   "status": "verified_full_window",
+   "start": "2018-03-01",
+   "end": "2026-12-31",
+   "resolution": "daily",
+   "initial_cash": 100000,
+   "benchmark": "SPY",
+   "parameters": {
+    "entry": "VIX close > 200-day SMA, long next open if flat",
+    "take_profit_pct": 25.0,
+    "stop_loss_pct": 12.5,
+    "position_pct": 10.0,
+    "borrow_pct_yr": 0.0,
+    "cost_bp_each_side": 5,
+    "construction": "long SVXY 10% equity, -0.5x leverage"
+   },
+   "metrics": {
+    "total_return_pct": 18.51,
+    "cagr_pct": 1.94,
+    "sharpe": 0.545,
+    "sortino": 0.53,
+    "max_drawdown_pct": -6.69,
+    "profit_factor": 1.92,
+    "fees": null,
+    "final_equity": 118102.52
+   },
+   "fills": {
+    "entries": 25,
+    "exits": 25,
+    "orders": 50
+   },
+   "code": "strategies/vxx_round12_local.py",
+   "project_url": null,
+   "run_id": null,
+   "notes": "Round 12 deep-dive filters. Local free-stack engine, Yahoo split-adjusted daily data, borrow modelled 0%/yr, 5bp costs each side. Win rate 52.0%. Long SVXY 10% equity (= -5% index exposure at -0.5x), same VIX>200DMA entry, exit +25% gain / -12.5% loss, from 2018-03-01 (post Feb 2018 leverage cut to -0.5x), no borrow, 5bp/side. Defined-risk alternative to naked short."
   }
  ],
  "metrics_glossary": {
